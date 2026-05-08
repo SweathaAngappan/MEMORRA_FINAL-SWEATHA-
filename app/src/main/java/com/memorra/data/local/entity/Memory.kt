@@ -14,5 +14,7 @@ data class Memory(
     val createdAt: Long = System.currentTimeMillis(),
     val duration: Long = 0L,
     val isProtected: Boolean = false,
-    val photoPaths: String = "" // Comma-separated list of photo file paths
+    val photoPaths: String = "", // Comma-separated list of photo file paths
+    val mood: String = "Neutral",
+    val insights: String = "" // AI-generated or simulated insights/blindspots
 )

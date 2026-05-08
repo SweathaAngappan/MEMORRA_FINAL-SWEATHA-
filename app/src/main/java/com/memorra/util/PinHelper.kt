@@ -37,4 +37,10 @@ class PinHelper @Inject constructor(
     fun clearPin() {
         prefs.edit().remove("pin").apply()
     }
+
+    fun setAppLockEnabled(enabled: Boolean) {
+        prefs.edit().putBoolean("app_lock_enabled", enabled).apply()
+    }
+
+    fun isAppLockEnabled(): Boolean = prefs.getBoolean("app_lock_enabled", false) && hasPin()
 }

@@ -9,41 +9,41 @@
 9        android:targetSdkVersion="35" />
 10
 11    <uses-permission android:name="android.permission.RECORD_AUDIO" />
-11-->C:\Users\25mx128\Desktop\MEM\Memorra\app\src\main\AndroidManifest.xml:4:5-71
-11-->C:\Users\25mx128\Desktop\MEM\Memorra\app\src\main\AndroidManifest.xml:4:22-68
+11-->C:\Users\25mx128\AndroidStudioProjects\MEMORRA_FINAL-SWEATHA-\app\src\main\AndroidManifest.xml:4:5-71
+11-->C:\Users\25mx128\AndroidStudioProjects\MEMORRA_FINAL-SWEATHA-\app\src\main\AndroidManifest.xml:4:22-68
 12    <uses-permission android:name="android.permission.READ_MEDIA_AUDIO" />
-12-->C:\Users\25mx128\Desktop\MEM\Memorra\app\src\main\AndroidManifest.xml:5:5-75
-12-->C:\Users\25mx128\Desktop\MEM\Memorra\app\src\main\AndroidManifest.xml:5:22-72
+12-->C:\Users\25mx128\AndroidStudioProjects\MEMORRA_FINAL-SWEATHA-\app\src\main\AndroidManifest.xml:5:5-75
+12-->C:\Users\25mx128\AndroidStudioProjects\MEMORRA_FINAL-SWEATHA-\app\src\main\AndroidManifest.xml:5:22-72
 13    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
-13-->C:\Users\25mx128\Desktop\MEM\Memorra\app\src\main\AndroidManifest.xml:6:5-76
-13-->C:\Users\25mx128\Desktop\MEM\Memorra\app\src\main\AndroidManifest.xml:6:22-73
+13-->C:\Users\25mx128\AndroidStudioProjects\MEMORRA_FINAL-SWEATHA-\app\src\main\AndroidManifest.xml:6:5-76
+13-->C:\Users\25mx128\AndroidStudioProjects\MEMORRA_FINAL-SWEATHA-\app\src\main\AndroidManifest.xml:6:22-73
 14    <uses-permission
-14-->C:\Users\25mx128\Desktop\MEM\Memorra\app\src\main\AndroidManifest.xml:7:5-107
+14-->C:\Users\25mx128\AndroidStudioProjects\MEMORRA_FINAL-SWEATHA-\app\src\main\AndroidManifest.xml:7:5-107
 15        android:name="android.permission.READ_EXTERNAL_STORAGE"
-15-->C:\Users\25mx128\Desktop\MEM\Memorra\app\src\main\AndroidManifest.xml:7:22-77
+15-->C:\Users\25mx128\AndroidStudioProjects\MEMORRA_FINAL-SWEATHA-\app\src\main\AndroidManifest.xml:7:22-77
 16        android:maxSdkVersion="32" />
-16-->C:\Users\25mx128\Desktop\MEM\Memorra\app\src\main\AndroidManifest.xml:7:78-104
+16-->C:\Users\25mx128\AndroidStudioProjects\MEMORRA_FINAL-SWEATHA-\app\src\main\AndroidManifest.xml:7:78-104
 17    <uses-permission
-17-->C:\Users\25mx128\Desktop\MEM\Memorra\app\src\main\AndroidManifest.xml:8:5-108
+17-->C:\Users\25mx128\AndroidStudioProjects\MEMORRA_FINAL-SWEATHA-\app\src\main\AndroidManifest.xml:8:5-108
 18        android:name="android.permission.WRITE_EXTERNAL_STORAGE"
-18-->C:\Users\25mx128\Desktop\MEM\Memorra\app\src\main\AndroidManifest.xml:8:22-78
+18-->C:\Users\25mx128\AndroidStudioProjects\MEMORRA_FINAL-SWEATHA-\app\src\main\AndroidManifest.xml:8:22-78
 19        android:maxSdkVersion="28" />
-19-->C:\Users\25mx128\Desktop\MEM\Memorra\app\src\main\AndroidManifest.xml:8:79-105
+19-->C:\Users\25mx128\AndroidStudioProjects\MEMORRA_FINAL-SWEATHA-\app\src\main\AndroidManifest.xml:8:79-105
 20    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
-20-->C:\Users\25mx128\Desktop\MEM\Memorra\app\src\main\AndroidManifest.xml:9:5-79
-20-->C:\Users\25mx128\Desktop\MEM\Memorra\app\src\main\AndroidManifest.xml:9:22-76
+20-->C:\Users\25mx128\AndroidStudioProjects\MEMORRA_FINAL-SWEATHA-\app\src\main\AndroidManifest.xml:9:5-79
+20-->C:\Users\25mx128\AndroidStudioProjects\MEMORRA_FINAL-SWEATHA-\app\src\main\AndroidManifest.xml:9:22-76
 21    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
-21-->C:\Users\25mx128\Desktop\MEM\Memorra\app\src\main\AndroidManifest.xml:10:5-81
-21-->C:\Users\25mx128\Desktop\MEM\Memorra\app\src\main\AndroidManifest.xml:10:22-78
+21-->C:\Users\25mx128\AndroidStudioProjects\MEMORRA_FINAL-SWEATHA-\app\src\main\AndroidManifest.xml:10:5-81
+21-->C:\Users\25mx128\AndroidStudioProjects\MEMORRA_FINAL-SWEATHA-\app\src\main\AndroidManifest.xml:10:22-78
 22    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
-22-->C:\Users\25mx128\Desktop\MEM\Memorra\app\src\main\AndroidManifest.xml:11:5-77
-22-->C:\Users\25mx128\Desktop\MEM\Memorra\app\src\main\AndroidManifest.xml:11:22-74
+22-->C:\Users\25mx128\AndroidStudioProjects\MEMORRA_FINAL-SWEATHA-\app\src\main\AndroidManifest.xml:11:5-77
+22-->C:\Users\25mx128\AndroidStudioProjects\MEMORRA_FINAL-SWEATHA-\app\src\main\AndroidManifest.xml:11:22-74
 23    <uses-permission android:name="android.permission.CAMERA" />
-23-->C:\Users\25mx128\Desktop\MEM\Memorra\app\src\main\AndroidManifest.xml:12:5-65
-23-->C:\Users\25mx128\Desktop\MEM\Memorra\app\src\main\AndroidManifest.xml:12:22-62
+23-->C:\Users\25mx128\AndroidStudioProjects\MEMORRA_FINAL-SWEATHA-\app\src\main\AndroidManifest.xml:12:5-65
+23-->C:\Users\25mx128\AndroidStudioProjects\MEMORRA_FINAL-SWEATHA-\app\src\main\AndroidManifest.xml:12:22-62
 24    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
-24-->C:\Users\25mx128\Desktop\MEM\Memorra\app\src\main\AndroidManifest.xml:13:5-77
-24-->C:\Users\25mx128\Desktop\MEM\Memorra\app\src\main\AndroidManifest.xml:13:22-74
+24-->C:\Users\25mx128\AndroidStudioProjects\MEMORRA_FINAL-SWEATHA-\app\src\main\AndroidManifest.xml:13:5-77
+24-->C:\Users\25mx128\AndroidStudioProjects\MEMORRA_FINAL-SWEATHA-\app\src\main\AndroidManifest.xml:13:22-74
 25    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
 25-->[androidx.media3:media3-common:1.3.1] C:\Users\25mx128\.gradle\caches\9.0-milestone-1\transforms\5b587c3c3b2e15919a1adb41b2b1730a\transformed\media3-common-1.3.1\AndroidManifest.xml:22:5-79
 25-->[androidx.media3:media3-common:1.3.1] C:\Users\25mx128\.gradle\caches\9.0-milestone-1\transforms\5b587c3c3b2e15919a1adb41b2b1730a\transformed\media3-common-1.3.1\AndroidManifest.xml:22:22-76
@@ -85,76 +85,76 @@
 44-->[androidx.core:core:1.15.0] C:\Users\25mx128\.gradle\caches\9.0-milestone-1\transforms\3c93304a8e5d35c0625ba5726baf54ff\transformed\core-1.15.0\AndroidManifest.xml:26:22-94
 45
 46    <application
-46-->C:\Users\25mx128\Desktop\MEM\Memorra\app\src\main\AndroidManifest.xml:15:5-52:19
+46-->C:\Users\25mx128\AndroidStudioProjects\MEMORRA_FINAL-SWEATHA-\app\src\main\AndroidManifest.xml:15:5-52:19
 47        android:name="com.memorra.MeorraApp"
-47-->C:\Users\25mx128\Desktop\MEM\Memorra\app\src\main\AndroidManifest.xml:16:9-34
+47-->C:\Users\25mx128\AndroidStudioProjects\MEMORRA_FINAL-SWEATHA-\app\src\main\AndroidManifest.xml:16:9-34
 48        android:allowBackup="true"
-48-->C:\Users\25mx128\Desktop\MEM\Memorra\app\src\main\AndroidManifest.xml:17:9-35
+48-->C:\Users\25mx128\AndroidStudioProjects\MEMORRA_FINAL-SWEATHA-\app\src\main\AndroidManifest.xml:17:9-35
 49        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
 49-->[androidx.core:core:1.15.0] C:\Users\25mx128\.gradle\caches\9.0-milestone-1\transforms\3c93304a8e5d35c0625ba5726baf54ff\transformed\core-1.15.0\AndroidManifest.xml:28:18-86
 50        android:debuggable="true"
 51        android:extractNativeLibs="false"
 52        android:icon="@android:mipmap/sym_def_app_icon"
-52-->C:\Users\25mx128\Desktop\MEM\Memorra\app\src\main\AndroidManifest.xml:19:9-56
+52-->C:\Users\25mx128\AndroidStudioProjects\MEMORRA_FINAL-SWEATHA-\app\src\main\AndroidManifest.xml:19:9-56
 53        android:label="Memorra"
-53-->C:\Users\25mx128\Desktop\MEM\Memorra\app\src\main\AndroidManifest.xml:18:9-32
+53-->C:\Users\25mx128\AndroidStudioProjects\MEMORRA_FINAL-SWEATHA-\app\src\main\AndroidManifest.xml:18:9-32
 54        android:roundIcon="@android:mipmap/sym_def_app_icon"
-54-->C:\Users\25mx128\Desktop\MEM\Memorra\app\src\main\AndroidManifest.xml:20:9-61
+54-->C:\Users\25mx128\AndroidStudioProjects\MEMORRA_FINAL-SWEATHA-\app\src\main\AndroidManifest.xml:20:9-61
 55        android:supportsRtl="true"
-55-->C:\Users\25mx128\Desktop\MEM\Memorra\app\src\main\AndroidManifest.xml:21:9-35
+55-->C:\Users\25mx128\AndroidStudioProjects\MEMORRA_FINAL-SWEATHA-\app\src\main\AndroidManifest.xml:21:9-35
 56        android:testOnly="true"
 57        android:theme="@style/Theme.Memorra" >
-57-->C:\Users\25mx128\Desktop\MEM\Memorra\app\src\main\AndroidManifest.xml:22:9-45
+57-->C:\Users\25mx128\AndroidStudioProjects\MEMORRA_FINAL-SWEATHA-\app\src\main\AndroidManifest.xml:22:9-45
 58        <meta-data
-58-->C:\Users\25mx128\Desktop\MEM\Memorra\app\src\main\AndroidManifest.xml:24:9-26:71
+58-->C:\Users\25mx128\AndroidStudioProjects\MEMORRA_FINAL-SWEATHA-\app\src\main\AndroidManifest.xml:24:9-26:71
 59            android:name="com.google.android.geo.API_KEY"
-59-->C:\Users\25mx128\Desktop\MEM\Memorra\app\src\main\AndroidManifest.xml:25:13-58
+59-->C:\Users\25mx128\AndroidStudioProjects\MEMORRA_FINAL-SWEATHA-\app\src\main\AndroidManifest.xml:25:13-58
 60            android:value="AIzaSyDtYgI1gaeE5IdNrFvIueYt7J7S0jQkiww" />
-60-->C:\Users\25mx128\Desktop\MEM\Memorra\app\src\main\AndroidManifest.xml:26:13-68
+60-->C:\Users\25mx128\AndroidStudioProjects\MEMORRA_FINAL-SWEATHA-\app\src\main\AndroidManifest.xml:26:13-68
 61
 62        <activity
-62-->C:\Users\25mx128\Desktop\MEM\Memorra\app\src\main\AndroidManifest.xml:28:9-36:20
+62-->C:\Users\25mx128\AndroidStudioProjects\MEMORRA_FINAL-SWEATHA-\app\src\main\AndroidManifest.xml:28:9-36:20
 63            android:name="com.memorra.MainActivity"
-63-->C:\Users\25mx128\Desktop\MEM\Memorra\app\src\main\AndroidManifest.xml:29:13-41
+63-->C:\Users\25mx128\AndroidStudioProjects\MEMORRA_FINAL-SWEATHA-\app\src\main\AndroidManifest.xml:29:13-41
 64            android:exported="true"
-64-->C:\Users\25mx128\Desktop\MEM\Memorra\app\src\main\AndroidManifest.xml:30:13-36
+64-->C:\Users\25mx128\AndroidStudioProjects\MEMORRA_FINAL-SWEATHA-\app\src\main\AndroidManifest.xml:30:13-36
 65            android:windowSoftInputMode="adjustResize" >
-65-->C:\Users\25mx128\Desktop\MEM\Memorra\app\src\main\AndroidManifest.xml:31:13-55
+65-->C:\Users\25mx128\AndroidStudioProjects\MEMORRA_FINAL-SWEATHA-\app\src\main\AndroidManifest.xml:31:13-55
 66            <intent-filter>
-66-->C:\Users\25mx128\Desktop\MEM\Memorra\app\src\main\AndroidManifest.xml:32:13-35:29
+66-->C:\Users\25mx128\AndroidStudioProjects\MEMORRA_FINAL-SWEATHA-\app\src\main\AndroidManifest.xml:32:13-35:29
 67                <action android:name="android.intent.action.MAIN" />
-67-->C:\Users\25mx128\Desktop\MEM\Memorra\app\src\main\AndroidManifest.xml:33:17-69
-67-->C:\Users\25mx128\Desktop\MEM\Memorra\app\src\main\AndroidManifest.xml:33:25-66
+67-->C:\Users\25mx128\AndroidStudioProjects\MEMORRA_FINAL-SWEATHA-\app\src\main\AndroidManifest.xml:33:17-69
+67-->C:\Users\25mx128\AndroidStudioProjects\MEMORRA_FINAL-SWEATHA-\app\src\main\AndroidManifest.xml:33:25-66
 68
 69                <category android:name="android.intent.category.LAUNCHER" />
-69-->C:\Users\25mx128\Desktop\MEM\Memorra\app\src\main\AndroidManifest.xml:34:17-77
-69-->C:\Users\25mx128\Desktop\MEM\Memorra\app\src\main\AndroidManifest.xml:34:27-74
+69-->C:\Users\25mx128\AndroidStudioProjects\MEMORRA_FINAL-SWEATHA-\app\src\main\AndroidManifest.xml:34:17-77
+69-->C:\Users\25mx128\AndroidStudioProjects\MEMORRA_FINAL-SWEATHA-\app\src\main\AndroidManifest.xml:34:27-74
 70            </intent-filter>
 71        </activity>
 72
 73        <provider
 74            android:name="androidx.core.content.FileProvider"
-74-->C:\Users\25mx128\Desktop\MEM\Memorra\app\src\main\AndroidManifest.xml:39:13-62
+74-->C:\Users\25mx128\AndroidStudioProjects\MEMORRA_FINAL-SWEATHA-\app\src\main\AndroidManifest.xml:39:13-62
 75            android:authorities="com.memorra.provider"
-75-->C:\Users\25mx128\Desktop\MEM\Memorra\app\src\main\AndroidManifest.xml:40:13-60
+75-->C:\Users\25mx128\AndroidStudioProjects\MEMORRA_FINAL-SWEATHA-\app\src\main\AndroidManifest.xml:40:13-60
 76            android:exported="false"
-76-->C:\Users\25mx128\Desktop\MEM\Memorra\app\src\main\AndroidManifest.xml:41:13-37
+76-->C:\Users\25mx128\AndroidStudioProjects\MEMORRA_FINAL-SWEATHA-\app\src\main\AndroidManifest.xml:41:13-37
 77            android:grantUriPermissions="true" >
-77-->C:\Users\25mx128\Desktop\MEM\Memorra\app\src\main\AndroidManifest.xml:42:13-47
+77-->C:\Users\25mx128\AndroidStudioProjects\MEMORRA_FINAL-SWEATHA-\app\src\main\AndroidManifest.xml:42:13-47
 78            <meta-data
-78-->C:\Users\25mx128\Desktop\MEM\Memorra\app\src\main\AndroidManifest.xml:43:13-45:54
+78-->C:\Users\25mx128\AndroidStudioProjects\MEMORRA_FINAL-SWEATHA-\app\src\main\AndroidManifest.xml:43:13-45:54
 79                android:name="android.support.FILE_PROVIDER_PATHS"
-79-->C:\Users\25mx128\Desktop\MEM\Memorra\app\src\main\AndroidManifest.xml:44:17-67
+79-->C:\Users\25mx128\AndroidStudioProjects\MEMORRA_FINAL-SWEATHA-\app\src\main\AndroidManifest.xml:44:17-67
 80                android:resource="@xml/file_paths" />
-80-->C:\Users\25mx128\Desktop\MEM\Memorra\app\src\main\AndroidManifest.xml:45:17-51
+80-->C:\Users\25mx128\AndroidStudioProjects\MEMORRA_FINAL-SWEATHA-\app\src\main\AndroidManifest.xml:45:17-51
 81        </provider>
 82
 83        <receiver
-83-->C:\Users\25mx128\Desktop\MEM\Memorra\app\src\main\AndroidManifest.xml:48:9-50:40
+83-->C:\Users\25mx128\AndroidStudioProjects\MEMORRA_FINAL-SWEATHA-\app\src\main\AndroidManifest.xml:48:9-50:40
 84            android:name="com.memorra.worker.CapsuleReceiver"
-84-->C:\Users\25mx128\Desktop\MEM\Memorra\app\src\main\AndroidManifest.xml:49:13-51
+84-->C:\Users\25mx128\AndroidStudioProjects\MEMORRA_FINAL-SWEATHA-\app\src\main\AndroidManifest.xml:49:13-51
 85            android:exported="false" />
-85-->C:\Users\25mx128\Desktop\MEM\Memorra\app\src\main\AndroidManifest.xml:50:13-37
+85-->C:\Users\25mx128\AndroidStudioProjects\MEMORRA_FINAL-SWEATHA-\app\src\main\AndroidManifest.xml:50:13-37
 86
 87        <provider
 87-->[androidx.work:work-runtime:2.9.1] C:\Users\25mx128\.gradle\caches\9.0-milestone-1\transforms\a145033c510c4dabd3a03ac323c4cf39\transformed\work-runtime-2.9.1\AndroidManifest.xml:29:9-37:20

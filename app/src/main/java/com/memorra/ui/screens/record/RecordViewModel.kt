@@ -77,10 +77,14 @@ class RecordViewModel @Inject constructor(
         pinHelper.clearPin()
     }
 
-    fun saveMemory(title: String, notes: String, isProtected: Boolean) {
+    fun saveMemory(title: String, notes: String, isProtected: Boolean, mood: String) {
         val path = recorder.outputPath ?: return
         viewModelScope.launch {
             val photoPathsString = imageStorage.toPhotoPathString(_selectedPhotoPaths.value)
+            
+            // Simulate insight generation based on mood and content
+            val generatedInsights = generateSimulatedInsights(mood, title, notes)
+            
             repo.insertMemory(
                 Memory(
                     title = title.ifBlank { "Memory ${System.currentTimeMillis()}" },
@@ -90,11 +94,29 @@ class RecordViewModel @Inject constructor(
                     longitude = _location.value?.second,
                     duration = recordingDuration.value,
                     isProtected = isProtected,
-                    photoPaths = photoPathsString
+                    photoPaths = photoPathsString,
+                    mood = mood,
+                    insights = generatedInsights
                 )
             )
             _saved.value = true
         }
+    }
+
+    private fun generateSimulatedInsights(mood: String, title: String, notes: String): String {
+        val base = when (mood) {
+            "Happy" -> "You seem to be in a great mood! Capturing positive moments helps build a 'happiness bank' for tougher days."
+            "Sad" -> "It's okay to feel down. Recording these moments helps process emotions and observe how they evolve over time."
+            "Excited" -> "High energy! This moment might be a significant peak in your personal timeline."
+            "Peaceful" -> "Serenity is precious. These quiet moments of reflection are often the most profound."
+            else -> "A balanced moment. Consistency in journaling helps build a complete picture of your life's journey."
+        }
+        
+        val blindspot = if (location.value == null) {
+            "\n\nBlindspot: This memory lacks location data. Geotagging helps you revisit the physical space of your memories later."
+        } else ""
+        
+        return base + blindspot
     }
 
     override fun onCleared() {

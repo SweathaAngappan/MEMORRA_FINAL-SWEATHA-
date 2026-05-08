@@ -10,8 +10,10 @@ import com.memorra.ui.screens.capsule.CapsuleScreen
 import com.memorra.ui.screens.detail.DetailScreen
 import com.memorra.ui.screens.home.HomeScreen
 import com.memorra.ui.screens.map.MapScreen
+import com.memorra.ui.screens.profile.ProfileScreen
 import com.memorra.ui.screens.record.RecordScreen
 import com.memorra.ui.screens.timeline.TimelineScreen
+import com.memorra.ui.screens.insights.InsightsScreen
 
 sealed class Screen(val route: String) {
     object Home : Screen("home")
@@ -19,6 +21,8 @@ sealed class Screen(val route: String) {
     object Timeline : Screen("timeline")
     object Map : Screen("map")
     object Capsule : Screen("capsule")
+    object Profile : Screen("profile")
+    object Insights : Screen("insights")
     object Detail : Screen("detail/{memoryId}") {
         fun createRoute(memoryId: Long) = "detail/$memoryId"
     }
@@ -33,6 +37,8 @@ fun MeorraNavHost(navController: NavHostController) {
                 onNavigateToTimeline = { navController.navigate(Screen.Timeline.route) },
                 onNavigateToMap = { navController.navigate(Screen.Map.route) },
                 onNavigateToCapsule = { navController.navigate(Screen.Capsule.route) },
+                onNavigateToProfile = { navController.navigate(Screen.Profile.route) },
+                onNavigateToInsights = { navController.navigate(Screen.Insights.route) },
                 onMemoryClick = { id -> navController.navigate(Screen.Detail.createRoute(id)) }
             )
         }
@@ -52,7 +58,20 @@ fun MeorraNavHost(navController: NavHostController) {
             )
         }
         composable(Screen.Capsule.route) {
-            CapsuleScreen(onBack = { navController.popBackStack() })
+            CapsuleScreen(
+                onBack = { navController.popBackStack() },
+                onNavigateToDetail = { id -> navController.navigate(Screen.Detail.createRoute(id)) }
+            )
+        }
+        composable(Screen.Profile.route) {
+            ProfileScreen(onBack = { navController.popBackStack() })
+        }
+        composable(Screen.Insights.route) {
+            InsightsScreen(
+                onBack = { navController.popBackStack() }, 
+                onNavigateToRecord = { navController.navigate(Screen.Record.route) },
+                onMemoryClick = { id -> navController.navigate(Screen.Detail.createRoute(id)) }
+            )
         }
         composable(
             Screen.Detail.route,

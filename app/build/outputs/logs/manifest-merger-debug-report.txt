@@ -1,20 +1,20 @@
 -- Merging decision tree log ---
 provider#androidx.core.content.FileProvider
-INJECTED from C:\Users\25mx128\Desktop\MEM\Memorra\app\src\main\AndroidManifest.xml:38:9-46:20
+INJECTED from C:\Users\25mx128\AndroidStudioProjects\MEMORRA_FINAL-SWEATHA-\app\src\main\AndroidManifest.xml:38:9-46:20
 	android:grantUriPermissions
-		ADDED from C:\Users\25mx128\Desktop\MEM\Memorra\app\src\main\AndroidManifest.xml:42:13-47
+		ADDED from C:\Users\25mx128\AndroidStudioProjects\MEMORRA_FINAL-SWEATHA-\app\src\main\AndroidManifest.xml:42:13-47
 	android:authorities
-		INJECTED from C:\Users\25mx128\Desktop\MEM\Memorra\app\src\main\AndroidManifest.xml
-		ADDED from C:\Users\25mx128\Desktop\MEM\Memorra\app\src\main\AndroidManifest.xml:40:13-60
+		INJECTED from C:\Users\25mx128\AndroidStudioProjects\MEMORRA_FINAL-SWEATHA-\app\src\main\AndroidManifest.xml
+		ADDED from C:\Users\25mx128\AndroidStudioProjects\MEMORRA_FINAL-SWEATHA-\app\src\main\AndroidManifest.xml:40:13-60
 	android:exported
-		ADDED from C:\Users\25mx128\Desktop\MEM\Memorra\app\src\main\AndroidManifest.xml:41:13-37
+		ADDED from C:\Users\25mx128\AndroidStudioProjects\MEMORRA_FINAL-SWEATHA-\app\src\main\AndroidManifest.xml:41:13-37
 	android:name
-		ADDED from C:\Users\25mx128\Desktop\MEM\Memorra\app\src\main\AndroidManifest.xml:39:13-62
+		ADDED from C:\Users\25mx128\AndroidStudioProjects\MEMORRA_FINAL-SWEATHA-\app\src\main\AndroidManifest.xml:39:13-62
 manifest
-ADDED from C:\Users\25mx128\Desktop\MEM\Memorra\app\src\main\AndroidManifest.xml:2:1-53:12
-INJECTED from C:\Users\25mx128\Desktop\MEM\Memorra\app\src\main\AndroidManifest.xml:2:1-53:12
-INJECTED from C:\Users\25mx128\Desktop\MEM\Memorra\app\src\main\AndroidManifest.xml:2:1-53:12
-INJECTED from C:\Users\25mx128\Desktop\MEM\Memorra\app\src\main\AndroidManifest.xml:2:1-53:12
+ADDED from C:\Users\25mx128\AndroidStudioProjects\MEMORRA_FINAL-SWEATHA-\app\src\main\AndroidManifest.xml:2:1-53:12
+INJECTED from C:\Users\25mx128\AndroidStudioProjects\MEMORRA_FINAL-SWEATHA-\app\src\main\AndroidManifest.xml:2:1-53:12
+INJECTED from C:\Users\25mx128\AndroidStudioProjects\MEMORRA_FINAL-SWEATHA-\app\src\main\AndroidManifest.xml:2:1-53:12
+INJECTED from C:\Users\25mx128\AndroidStudioProjects\MEMORRA_FINAL-SWEATHA-\app\src\main\AndroidManifest.xml:2:1-53:12
 MERGED from [com.google.maps.android:maps-compose:4.3.3] C:\Users\25mx128\.gradle\caches\9.0-milestone-1\transforms\fdda6f869055fe7e42265005a4b22735\transformed\maps-compose-4.3.3\AndroidManifest.xml:17:1-22:12
 MERGED from [androidx.media3:media3-ui:1.3.1] C:\Users\25mx128\.gradle\caches\9.0-milestone-1\transforms\526c51cd49cd2dcc1b376404ea4af7be\transformed\media3-ui-1.3.1\AndroidManifest.xml:17:1-22:12
 MERGED from [androidx.media3:media3-extractor:1.3.1] C:\Users\25mx128\.gradle\caches\9.0-milestone-1\transforms\1db753e3f912024cc88ed923b4aefb17\transformed\media3-extractor-1.3.1\AndroidManifest.xml:17:1-22:12
@@ -113,62 +113,62 @@ MERGED from [androidx.databinding:viewbinding:7.4.2] C:\Users\25mx128\.gradle\ca
 MERGED from [androidx.annotation:annotation-experimental:1.4.1] C:\Users\25mx128\.gradle\caches\9.0-milestone-1\transforms\e3c70034b3d3521747760c86659d895e\transformed\annotation-experimental-1.4.1\AndroidManifest.xml:2:1-7:12
 MERGED from [com.google.dagger:dagger-lint-aar:2.51.1] C:\Users\25mx128\.gradle\caches\9.0-milestone-1\transforms\d2663622aad1a91738f5e674e97bf096\transformed\dagger-lint-aar-2.51.1\AndroidManifest.xml:16:1-19:12
 	package
-		INJECTED from C:\Users\25mx128\Desktop\MEM\Memorra\app\src\main\AndroidManifest.xml
+		INJECTED from C:\Users\25mx128\AndroidStudioProjects\MEMORRA_FINAL-SWEATHA-\app\src\main\AndroidManifest.xml
 	android:versionName
-		INJECTED from C:\Users\25mx128\Desktop\MEM\Memorra\app\src\main\AndroidManifest.xml
+		INJECTED from C:\Users\25mx128\AndroidStudioProjects\MEMORRA_FINAL-SWEATHA-\app\src\main\AndroidManifest.xml
 	android:versionCode
-		INJECTED from C:\Users\25mx128\Desktop\MEM\Memorra\app\src\main\AndroidManifest.xml
+		INJECTED from C:\Users\25mx128\AndroidStudioProjects\MEMORRA_FINAL-SWEATHA-\app\src\main\AndroidManifest.xml
 	xmlns:android
-		ADDED from C:\Users\25mx128\Desktop\MEM\Memorra\app\src\main\AndroidManifest.xml:2:11-69
+		ADDED from C:\Users\25mx128\AndroidStudioProjects\MEMORRA_FINAL-SWEATHA-\app\src\main\AndroidManifest.xml:2:11-69
 uses-permission#android.permission.RECORD_AUDIO
-ADDED from C:\Users\25mx128\Desktop\MEM\Memorra\app\src\main\AndroidManifest.xml:4:5-71
+ADDED from C:\Users\25mx128\AndroidStudioProjects\MEMORRA_FINAL-SWEATHA-\app\src\main\AndroidManifest.xml:4:5-71
 	android:name
-		ADDED from C:\Users\25mx128\Desktop\MEM\Memorra\app\src\main\AndroidManifest.xml:4:22-68
+		ADDED from C:\Users\25mx128\AndroidStudioProjects\MEMORRA_FINAL-SWEATHA-\app\src\main\AndroidManifest.xml:4:22-68
 uses-permission#android.permission.READ_MEDIA_AUDIO
-ADDED from C:\Users\25mx128\Desktop\MEM\Memorra\app\src\main\AndroidManifest.xml:5:5-75
+ADDED from C:\Users\25mx128\AndroidStudioProjects\MEMORRA_FINAL-SWEATHA-\app\src\main\AndroidManifest.xml:5:5-75
 	android:name
-		ADDED from C:\Users\25mx128\Desktop\MEM\Memorra\app\src\main\AndroidManifest.xml:5:22-72
+		ADDED from C:\Users\25mx128\AndroidStudioProjects\MEMORRA_FINAL-SWEATHA-\app\src\main\AndroidManifest.xml:5:22-72
 uses-permission#android.permission.READ_MEDIA_IMAGES
-ADDED from C:\Users\25mx128\Desktop\MEM\Memorra\app\src\main\AndroidManifest.xml:6:5-76
+ADDED from C:\Users\25mx128\AndroidStudioProjects\MEMORRA_FINAL-SWEATHA-\app\src\main\AndroidManifest.xml:6:5-76
 	android:name
-		ADDED from C:\Users\25mx128\Desktop\MEM\Memorra\app\src\main\AndroidManifest.xml:6:22-73
+		ADDED from C:\Users\25mx128\AndroidStudioProjects\MEMORRA_FINAL-SWEATHA-\app\src\main\AndroidManifest.xml:6:22-73
 uses-permission#android.permission.READ_EXTERNAL_STORAGE
-ADDED from C:\Users\25mx128\Desktop\MEM\Memorra\app\src\main\AndroidManifest.xml:7:5-107
+ADDED from C:\Users\25mx128\AndroidStudioProjects\MEMORRA_FINAL-SWEATHA-\app\src\main\AndroidManifest.xml:7:5-107
 	android:maxSdkVersion
-		ADDED from C:\Users\25mx128\Desktop\MEM\Memorra\app\src\main\AndroidManifest.xml:7:78-104
+		ADDED from C:\Users\25mx128\AndroidStudioProjects\MEMORRA_FINAL-SWEATHA-\app\src\main\AndroidManifest.xml:7:78-104
 	android:name
-		ADDED from C:\Users\25mx128\Desktop\MEM\Memorra\app\src\main\AndroidManifest.xml:7:22-77
+		ADDED from C:\Users\25mx128\AndroidStudioProjects\MEMORRA_FINAL-SWEATHA-\app\src\main\AndroidManifest.xml:7:22-77
 uses-permission#android.permission.WRITE_EXTERNAL_STORAGE
-ADDED from C:\Users\25mx128\Desktop\MEM\Memorra\app\src\main\AndroidManifest.xml:8:5-108
+ADDED from C:\Users\25mx128\AndroidStudioProjects\MEMORRA_FINAL-SWEATHA-\app\src\main\AndroidManifest.xml:8:5-108
 	android:maxSdkVersion
-		ADDED from C:\Users\25mx128\Desktop\MEM\Memorra\app\src\main\AndroidManifest.xml:8:79-105
+		ADDED from C:\Users\25mx128\AndroidStudioProjects\MEMORRA_FINAL-SWEATHA-\app\src\main\AndroidManifest.xml:8:79-105
 	android:name
-		ADDED from C:\Users\25mx128\Desktop\MEM\Memorra\app\src\main\AndroidManifest.xml:8:22-78
+		ADDED from C:\Users\25mx128\AndroidStudioProjects\MEMORRA_FINAL-SWEATHA-\app\src\main\AndroidManifest.xml:8:22-78
 uses-permission#android.permission.ACCESS_FINE_LOCATION
-ADDED from C:\Users\25mx128\Desktop\MEM\Memorra\app\src\main\AndroidManifest.xml:9:5-79
+ADDED from C:\Users\25mx128\AndroidStudioProjects\MEMORRA_FINAL-SWEATHA-\app\src\main\AndroidManifest.xml:9:5-79
 	android:name
-		ADDED from C:\Users\25mx128\Desktop\MEM\Memorra\app\src\main\AndroidManifest.xml:9:22-76
+		ADDED from C:\Users\25mx128\AndroidStudioProjects\MEMORRA_FINAL-SWEATHA-\app\src\main\AndroidManifest.xml:9:22-76
 uses-permission#android.permission.ACCESS_COARSE_LOCATION
-ADDED from C:\Users\25mx128\Desktop\MEM\Memorra\app\src\main\AndroidManifest.xml:10:5-81
+ADDED from C:\Users\25mx128\AndroidStudioProjects\MEMORRA_FINAL-SWEATHA-\app\src\main\AndroidManifest.xml:10:5-81
 	android:name
-		ADDED from C:\Users\25mx128\Desktop\MEM\Memorra\app\src\main\AndroidManifest.xml:10:22-78
+		ADDED from C:\Users\25mx128\AndroidStudioProjects\MEMORRA_FINAL-SWEATHA-\app\src\main\AndroidManifest.xml:10:22-78
 uses-permission#android.permission.POST_NOTIFICATIONS
-ADDED from C:\Users\25mx128\Desktop\MEM\Memorra\app\src\main\AndroidManifest.xml:11:5-77
+ADDED from C:\Users\25mx128\AndroidStudioProjects\MEMORRA_FINAL-SWEATHA-\app\src\main\AndroidManifest.xml:11:5-77
 	android:name
-		ADDED from C:\Users\25mx128\Desktop\MEM\Memorra\app\src\main\AndroidManifest.xml:11:22-74
+		ADDED from C:\Users\25mx128\AndroidStudioProjects\MEMORRA_FINAL-SWEATHA-\app\src\main\AndroidManifest.xml:11:22-74
 uses-permission#android.permission.CAMERA
-ADDED from C:\Users\25mx128\Desktop\MEM\Memorra\app\src\main\AndroidManifest.xml:12:5-65
+ADDED from C:\Users\25mx128\AndroidStudioProjects\MEMORRA_FINAL-SWEATHA-\app\src\main\AndroidManifest.xml:12:5-65
 	android:name
-		ADDED from C:\Users\25mx128\Desktop\MEM\Memorra\app\src\main\AndroidManifest.xml:12:22-62
+		ADDED from C:\Users\25mx128\AndroidStudioProjects\MEMORRA_FINAL-SWEATHA-\app\src\main\AndroidManifest.xml:12:22-62
 uses-permission#android.permission.FOREGROUND_SERVICE
-ADDED from C:\Users\25mx128\Desktop\MEM\Memorra\app\src\main\AndroidManifest.xml:13:5-77
+ADDED from C:\Users\25mx128\AndroidStudioProjects\MEMORRA_FINAL-SWEATHA-\app\src\main\AndroidManifest.xml:13:5-77
 MERGED from [androidx.work:work-runtime:2.9.1] C:\Users\25mx128\.gradle\caches\9.0-milestone-1\transforms\a145033c510c4dabd3a03ac323c4cf39\transformed\work-runtime-2.9.1\AndroidManifest.xml:26:5-77
 MERGED from [androidx.work:work-runtime:2.9.1] C:\Users\25mx128\.gradle\caches\9.0-milestone-1\transforms\a145033c510c4dabd3a03ac323c4cf39\transformed\work-runtime-2.9.1\AndroidManifest.xml:26:5-77
 	android:name
-		ADDED from C:\Users\25mx128\Desktop\MEM\Memorra\app\src\main\AndroidManifest.xml:13:22-74
+		ADDED from C:\Users\25mx128\AndroidStudioProjects\MEMORRA_FINAL-SWEATHA-\app\src\main\AndroidManifest.xml:13:22-74
 application
-ADDED from C:\Users\25mx128\Desktop\MEM\Memorra\app\src\main\AndroidManifest.xml:15:5-52:19
-INJECTED from C:\Users\25mx128\Desktop\MEM\Memorra\app\src\main\AndroidManifest.xml:15:5-52:19
+ADDED from C:\Users\25mx128\AndroidStudioProjects\MEMORRA_FINAL-SWEATHA-\app\src\main\AndroidManifest.xml:15:5-52:19
+INJECTED from C:\Users\25mx128\AndroidStudioProjects\MEMORRA_FINAL-SWEATHA-\app\src\main\AndroidManifest.xml:15:5-52:19
 MERGED from [androidx.work:work-runtime:2.9.1] C:\Users\25mx128\.gradle\caches\9.0-milestone-1\transforms\a145033c510c4dabd3a03ac323c4cf39\transformed\work-runtime-2.9.1\AndroidManifest.xml:28:5-143:19
 MERGED from [androidx.work:work-runtime:2.9.1] C:\Users\25mx128\.gradle\caches\9.0-milestone-1\transforms\a145033c510c4dabd3a03ac323c4cf39\transformed\work-runtime-2.9.1\AndroidManifest.xml:28:5-143:19
 MERGED from [com.google.android.gms:play-services-maps:19.0.0] C:\Users\25mx128\.gradle\caches\9.0-milestone-1\transforms\9a268e501b75496852cdc64a9f169407\transformed\play-services-maps-19.0.0\AndroidManifest.xml:36:5-42:19
@@ -198,63 +198,63 @@ MERGED from [androidx.startup:startup-runtime:1.1.1] C:\Users\25mx128\.gradle\ca
 MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] C:\Users\25mx128\.gradle\caches\9.0-milestone-1\transforms\f72f258347e43434d30fd2408217f164\transformed\versionedparcelable-1.1.1\AndroidManifest.xml:24:5-25:19
 MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] C:\Users\25mx128\.gradle\caches\9.0-milestone-1\transforms\f72f258347e43434d30fd2408217f164\transformed\versionedparcelable-1.1.1\AndroidManifest.xml:24:5-25:19
 	android:extractNativeLibs
-		INJECTED from C:\Users\25mx128\Desktop\MEM\Memorra\app\src\main\AndroidManifest.xml
+		INJECTED from C:\Users\25mx128\AndroidStudioProjects\MEMORRA_FINAL-SWEATHA-\app\src\main\AndroidManifest.xml
 	android:appComponentFactory
 		ADDED from [androidx.core:core:1.15.0] C:\Users\25mx128\.gradle\caches\9.0-milestone-1\transforms\3c93304a8e5d35c0625ba5726baf54ff\transformed\core-1.15.0\AndroidManifest.xml:28:18-86
 	android:supportsRtl
-		ADDED from C:\Users\25mx128\Desktop\MEM\Memorra\app\src\main\AndroidManifest.xml:21:9-35
+		ADDED from C:\Users\25mx128\AndroidStudioProjects\MEMORRA_FINAL-SWEATHA-\app\src\main\AndroidManifest.xml:21:9-35
 	android:label
-		ADDED from C:\Users\25mx128\Desktop\MEM\Memorra\app\src\main\AndroidManifest.xml:18:9-32
+		ADDED from C:\Users\25mx128\AndroidStudioProjects\MEMORRA_FINAL-SWEATHA-\app\src\main\AndroidManifest.xml:18:9-32
 	android:roundIcon
-		ADDED from C:\Users\25mx128\Desktop\MEM\Memorra\app\src\main\AndroidManifest.xml:20:9-61
+		ADDED from C:\Users\25mx128\AndroidStudioProjects\MEMORRA_FINAL-SWEATHA-\app\src\main\AndroidManifest.xml:20:9-61
 	android:icon
-		ADDED from C:\Users\25mx128\Desktop\MEM\Memorra\app\src\main\AndroidManifest.xml:19:9-56
+		ADDED from C:\Users\25mx128\AndroidStudioProjects\MEMORRA_FINAL-SWEATHA-\app\src\main\AndroidManifest.xml:19:9-56
 	android:allowBackup
-		ADDED from C:\Users\25mx128\Desktop\MEM\Memorra\app\src\main\AndroidManifest.xml:17:9-35
+		ADDED from C:\Users\25mx128\AndroidStudioProjects\MEMORRA_FINAL-SWEATHA-\app\src\main\AndroidManifest.xml:17:9-35
 	android:theme
-		ADDED from C:\Users\25mx128\Desktop\MEM\Memorra\app\src\main\AndroidManifest.xml:22:9-45
+		ADDED from C:\Users\25mx128\AndroidStudioProjects\MEMORRA_FINAL-SWEATHA-\app\src\main\AndroidManifest.xml:22:9-45
 	android:name
-		ADDED from C:\Users\25mx128\Desktop\MEM\Memorra\app\src\main\AndroidManifest.xml:16:9-34
+		ADDED from C:\Users\25mx128\AndroidStudioProjects\MEMORRA_FINAL-SWEATHA-\app\src\main\AndroidManifest.xml:16:9-34
 meta-data#com.google.android.geo.API_KEY
-ADDED from C:\Users\25mx128\Desktop\MEM\Memorra\app\src\main\AndroidManifest.xml:24:9-26:71
+ADDED from C:\Users\25mx128\AndroidStudioProjects\MEMORRA_FINAL-SWEATHA-\app\src\main\AndroidManifest.xml:24:9-26:71
 	android:value
-		ADDED from C:\Users\25mx128\Desktop\MEM\Memorra\app\src\main\AndroidManifest.xml:26:13-68
+		ADDED from C:\Users\25mx128\AndroidStudioProjects\MEMORRA_FINAL-SWEATHA-\app\src\main\AndroidManifest.xml:26:13-68
 	android:name
-		ADDED from C:\Users\25mx128\Desktop\MEM\Memorra\app\src\main\AndroidManifest.xml:25:13-58
+		ADDED from C:\Users\25mx128\AndroidStudioProjects\MEMORRA_FINAL-SWEATHA-\app\src\main\AndroidManifest.xml:25:13-58
 activity#com.memorra.MainActivity
-ADDED from C:\Users\25mx128\Desktop\MEM\Memorra\app\src\main\AndroidManifest.xml:28:9-36:20
+ADDED from C:\Users\25mx128\AndroidStudioProjects\MEMORRA_FINAL-SWEATHA-\app\src\main\AndroidManifest.xml:28:9-36:20
 	android:windowSoftInputMode
-		ADDED from C:\Users\25mx128\Desktop\MEM\Memorra\app\src\main\AndroidManifest.xml:31:13-55
+		ADDED from C:\Users\25mx128\AndroidStudioProjects\MEMORRA_FINAL-SWEATHA-\app\src\main\AndroidManifest.xml:31:13-55
 	android:exported
-		ADDED from C:\Users\25mx128\Desktop\MEM\Memorra\app\src\main\AndroidManifest.xml:30:13-36
+		ADDED from C:\Users\25mx128\AndroidStudioProjects\MEMORRA_FINAL-SWEATHA-\app\src\main\AndroidManifest.xml:30:13-36
 	android:name
-		ADDED from C:\Users\25mx128\Desktop\MEM\Memorra\app\src\main\AndroidManifest.xml:29:13-41
+		ADDED from C:\Users\25mx128\AndroidStudioProjects\MEMORRA_FINAL-SWEATHA-\app\src\main\AndroidManifest.xml:29:13-41
 intent-filter#action:name:android.intent.action.MAIN+category:name:android.intent.category.LAUNCHER
-ADDED from C:\Users\25mx128\Desktop\MEM\Memorra\app\src\main\AndroidManifest.xml:32:13-35:29
+ADDED from C:\Users\25mx128\AndroidStudioProjects\MEMORRA_FINAL-SWEATHA-\app\src\main\AndroidManifest.xml:32:13-35:29
 action#android.intent.action.MAIN
-ADDED from C:\Users\25mx128\Desktop\MEM\Memorra\app\src\main\AndroidManifest.xml:33:17-69
+ADDED from C:\Users\25mx128\AndroidStudioProjects\MEMORRA_FINAL-SWEATHA-\app\src\main\AndroidManifest.xml:33:17-69
 	android:name
-		ADDED from C:\Users\25mx128\Desktop\MEM\Memorra\app\src\main\AndroidManifest.xml:33:25-66
+		ADDED from C:\Users\25mx128\AndroidStudioProjects\MEMORRA_FINAL-SWEATHA-\app\src\main\AndroidManifest.xml:33:25-66
 category#android.intent.category.LAUNCHER
-ADDED from C:\Users\25mx128\Desktop\MEM\Memorra\app\src\main\AndroidManifest.xml:34:17-77
+ADDED from C:\Users\25mx128\AndroidStudioProjects\MEMORRA_FINAL-SWEATHA-\app\src\main\AndroidManifest.xml:34:17-77
 	android:name
-		ADDED from C:\Users\25mx128\Desktop\MEM\Memorra\app\src\main\AndroidManifest.xml:34:27-74
+		ADDED from C:\Users\25mx128\AndroidStudioProjects\MEMORRA_FINAL-SWEATHA-\app\src\main\AndroidManifest.xml:34:27-74
 receiver#com.memorra.worker.CapsuleReceiver
-ADDED from C:\Users\25mx128\Desktop\MEM\Memorra\app\src\main\AndroidManifest.xml:48:9-50:40
+ADDED from C:\Users\25mx128\AndroidStudioProjects\MEMORRA_FINAL-SWEATHA-\app\src\main\AndroidManifest.xml:48:9-50:40
 	android:exported
-		ADDED from C:\Users\25mx128\Desktop\MEM\Memorra\app\src\main\AndroidManifest.xml:50:13-37
+		ADDED from C:\Users\25mx128\AndroidStudioProjects\MEMORRA_FINAL-SWEATHA-\app\src\main\AndroidManifest.xml:50:13-37
 	android:name
-		ADDED from C:\Users\25mx128\Desktop\MEM\Memorra\app\src\main\AndroidManifest.xml:49:13-51
+		ADDED from C:\Users\25mx128\AndroidStudioProjects\MEMORRA_FINAL-SWEATHA-\app\src\main\AndroidManifest.xml:49:13-51
 meta-data#android.support.FILE_PROVIDER_PATHS
-ADDED from C:\Users\25mx128\Desktop\MEM\Memorra\app\src\main\AndroidManifest.xml:43:13-45:54
+ADDED from C:\Users\25mx128\AndroidStudioProjects\MEMORRA_FINAL-SWEATHA-\app\src\main\AndroidManifest.xml:43:13-45:54
 	android:resource
-		ADDED from C:\Users\25mx128\Desktop\MEM\Memorra\app\src\main\AndroidManifest.xml:45:17-51
+		ADDED from C:\Users\25mx128\AndroidStudioProjects\MEMORRA_FINAL-SWEATHA-\app\src\main\AndroidManifest.xml:45:17-51
 	android:name
-		ADDED from C:\Users\25mx128\Desktop\MEM\Memorra\app\src\main\AndroidManifest.xml:44:17-67
+		ADDED from C:\Users\25mx128\AndroidStudioProjects\MEMORRA_FINAL-SWEATHA-\app\src\main\AndroidManifest.xml:44:17-67
 uses-sdk
-INJECTED from C:\Users\25mx128\Desktop\MEM\Memorra\app\src\main\AndroidManifest.xml reason: use-sdk injection requested
-INJECTED from C:\Users\25mx128\Desktop\MEM\Memorra\app\src\main\AndroidManifest.xml
-INJECTED from C:\Users\25mx128\Desktop\MEM\Memorra\app\src\main\AndroidManifest.xml
+INJECTED from C:\Users\25mx128\AndroidStudioProjects\MEMORRA_FINAL-SWEATHA-\app\src\main\AndroidManifest.xml reason: use-sdk injection requested
+INJECTED from C:\Users\25mx128\AndroidStudioProjects\MEMORRA_FINAL-SWEATHA-\app\src\main\AndroidManifest.xml
+INJECTED from C:\Users\25mx128\AndroidStudioProjects\MEMORRA_FINAL-SWEATHA-\app\src\main\AndroidManifest.xml
 MERGED from [com.google.maps.android:maps-compose:4.3.3] C:\Users\25mx128\.gradle\caches\9.0-milestone-1\transforms\fdda6f869055fe7e42265005a4b22735\transformed\maps-compose-4.3.3\AndroidManifest.xml:20:5-44
 MERGED from [com.google.maps.android:maps-compose:4.3.3] C:\Users\25mx128\.gradle\caches\9.0-milestone-1\transforms\fdda6f869055fe7e42265005a4b22735\transformed\maps-compose-4.3.3\AndroidManifest.xml:20:5-44
 MERGED from [androidx.media3:media3-ui:1.3.1] C:\Users\25mx128\.gradle\caches\9.0-milestone-1\transforms\526c51cd49cd2dcc1b376404ea4af7be\transformed\media3-ui-1.3.1\AndroidManifest.xml:20:5-44
@@ -450,9 +450,9 @@ MERGED from [androidx.annotation:annotation-experimental:1.4.1] C:\Users\25mx128
 MERGED from [com.google.dagger:dagger-lint-aar:2.51.1] C:\Users\25mx128\.gradle\caches\9.0-milestone-1\transforms\d2663622aad1a91738f5e674e97bf096\transformed\dagger-lint-aar-2.51.1\AndroidManifest.xml:18:3-42
 MERGED from [com.google.dagger:dagger-lint-aar:2.51.1] C:\Users\25mx128\.gradle\caches\9.0-milestone-1\transforms\d2663622aad1a91738f5e674e97bf096\transformed\dagger-lint-aar-2.51.1\AndroidManifest.xml:18:3-42
 	android:targetSdkVersion
-		INJECTED from C:\Users\25mx128\Desktop\MEM\Memorra\app\src\main\AndroidManifest.xml
+		INJECTED from C:\Users\25mx128\AndroidStudioProjects\MEMORRA_FINAL-SWEATHA-\app\src\main\AndroidManifest.xml
 	android:minSdkVersion
-		INJECTED from C:\Users\25mx128\Desktop\MEM\Memorra\app\src\main\AndroidManifest.xml
+		INJECTED from C:\Users\25mx128\AndroidStudioProjects\MEMORRA_FINAL-SWEATHA-\app\src\main\AndroidManifest.xml
 uses-permission#android.permission.ACCESS_NETWORK_STATE
 ADDED from [androidx.media3:media3-common:1.3.1] C:\Users\25mx128\.gradle\caches\9.0-milestone-1\transforms\5b587c3c3b2e15919a1adb41b2b1730a\transformed\media3-common-1.3.1\AndroidManifest.xml:22:5-79
 MERGED from [androidx.media3:media3-exoplayer:1.3.1] C:\Users\25mx128\.gradle\caches\9.0-milestone-1\transforms\f8e96b2cf034c9a26d373c2d05f2440d\transformed\media3-exoplayer-1.3.1\AndroidManifest.xml:22:5-79

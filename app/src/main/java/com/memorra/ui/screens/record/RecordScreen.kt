@@ -53,6 +53,9 @@ fun RecordScreen(
     var notes by remember { mutableStateOf("") }
     var isProtected by remember { mutableStateOf(false) }
     var showPinDialog by remember { mutableStateOf(false) }
+    var selectedMood by remember { mutableStateOf("Neutral") }
+
+    val moods = listOf("Neutral", "Happy", "Sad", "Excited", "Peaceful")
 
     val scope = rememberCoroutineScope()
     val imageStorage = ImageStorageHelper(androidx.compose.ui.platform.LocalContext.current)
@@ -155,6 +158,29 @@ fun RecordScreen(
             item { Spacer(Modifier.height(24.dp)) }
 
             item {
+                // Mood selector
+                Column(horizontalAlignment = Alignment.Start, modifier = Modifier.fillMaxWidth()) {
+                    Text("How are you feeling?", fontWeight = FontWeight.SemiBold, fontSize = 14.sp)
+                    Spacer(Modifier.height(8.dp))
+                    LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        items(moods) { mood ->
+                            FilterChip(
+                                selected = selectedMood == mood,
+                                onClick = { selectedMood = mood },
+                                label = { Text(mood) },
+                                colors = FilterChipDefaults.filterChipColors(
+                                    selectedContainerColor = Teal,
+                                    selectedLabelColor = Color.White
+                                )
+                            )
+                        }
+                    }
+                }
+            }
+
+            item { Spacer(Modifier.height(16.dp)) }
+
+            item {
                 // Photo selector
                 Box(modifier = Modifier.fillMaxWidth()) {
                     PhotoSelector(
@@ -210,7 +236,7 @@ fun RecordScreen(
                                 showPinDialog = true
                             } else {
                                 // Clear PIN when disabling protection
-                                vm.clearPin()
+                                // Note: In a real app, you might want to ask for the current PIN before disabling
                                 isProtected = false
                             }
                         }
@@ -222,7 +248,7 @@ fun RecordScreen(
 
             item {
                 Button(
-                    onClick = { vm.saveMemory(title, notes, isProtected) },
+                    onClick = { vm.saveMemory(title, notes, isProtected, selectedMood) },
                     enabled = !isRecording && vm.recordingDuration.collectAsState().value > 0,
                     modifier = Modifier
                         .fillMaxWidth()
@@ -409,5 +435,3 @@ fun PinInputDialog(
         }
     )
 }
-
-

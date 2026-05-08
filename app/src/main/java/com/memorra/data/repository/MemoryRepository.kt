@@ -2,8 +2,10 @@ package com.memorra.data.repository
 
 import com.memorra.data.local.dao.CapsuleDao
 import com.memorra.data.local.dao.MemoryDao
+import com.memorra.data.local.dao.UserDao
 import com.memorra.data.local.entity.Capsule
 import com.memorra.data.local.entity.Memory
+import com.memorra.data.local.entity.User
 import kotlinx.coroutines.flow.Flow
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -12,7 +14,8 @@ import kotlin.math.*
 @Singleton
 class MemoryRepository @Inject constructor(
     private val memoryDao: MemoryDao,
-    private val capsuleDao: CapsuleDao
+    private val capsuleDao: CapsuleDao,
+    private val userDao: UserDao
 ) {
     fun getAllMemories(): Flow<List<Memory>> = memoryDao.getAllMemories()
     fun getRecentMemories(limit: Int = 5): Flow<List<Memory>> = memoryDao.getRecentMemories(limit)
@@ -28,6 +31,10 @@ class MemoryRepository @Inject constructor(
     suspend fun getCapsuleForMemory(memoryId: Long): Capsule? = capsuleDao.getCapsuleForMemory(memoryId)
     suspend fun unlockCapsule(id: Long) = capsuleDao.unlockCapsule(id)
     suspend fun getDueCapsules(): List<Capsule> = capsuleDao.getDueCapsules()
+
+    // User Profile methods
+    fun getUser(): Flow<User?> = userDao.getUser()
+    suspend fun saveUser(user: User) = userDao.insertUser(user)
 
     suspend fun getNearbyMemories(lat: Double, lng: Double, radiusMeters: Double = 200.0): List<Memory> {
         return memoryDao.getAllGeotaggedMemoriesOnce().filter { memory ->

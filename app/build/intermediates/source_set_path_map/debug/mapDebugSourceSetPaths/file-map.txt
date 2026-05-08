@@ -69,10 +69,10 @@ com.memorra.app-lifecycle-runtime-ktx-release-67 C:\Users\25mx128\.gradle\caches
 com.memorra.app-room-runtime-2.6.1-68 C:\Users\25mx128\.gradle\caches\9.0-milestone-1\transforms\f8e338b94756d795559e5ab1c0c146d6\transformed\room-runtime-2.6.1\res
 com.memorra.app-media3-exoplayer-1.3.1-69 C:\Users\25mx128\.gradle\caches\9.0-milestone-1\transforms\f8e96b2cf034c9a26d373c2d05f2440d\transformed\media3-exoplayer-1.3.1\res
 com.memorra.app-maps-compose-4.3.3-70 C:\Users\25mx128\.gradle\caches\9.0-milestone-1\transforms\fdda6f869055fe7e42265005a4b22735\transformed\maps-compose-4.3.3\res
-com.memorra.app-pngs-71 C:\Users\25mx128\Desktop\MEM\Memorra\app\build\generated\res\pngs\debug
-com.memorra.app-resValues-72 C:\Users\25mx128\Desktop\MEM\Memorra\app\build\generated\res\resValues\debug
-com.memorra.app-packageDebugResources-73 C:\Users\25mx128\Desktop\MEM\Memorra\app\build\intermediates\incremental\debug\packageDebugResources\merged.dir
-com.memorra.app-packageDebugResources-74 C:\Users\25mx128\Desktop\MEM\Memorra\app\build\intermediates\incremental\debug\packageDebugResources\stripped.dir
-com.memorra.app-debug-75 C:\Users\25mx128\Desktop\MEM\Memorra\app\build\intermediates\merged_res\debug\mergeDebugResources
-com.memorra.app-debug-76 C:\Users\25mx128\Desktop\MEM\Memorra\app\src\debug\res
-com.memorra.app-main-77 C:\Users\25mx128\Desktop\MEM\Memorra\app\src\main\res
+com.memorra.app-pngs-71 C:\Users\25mx128\AndroidStudioProjects\MEMORRA_FINAL-SWEATHA-\app\build\generated\res\pngs\debug
+com.memorra.app-resValues-72 C:\Users\25mx128\AndroidStudioProjects\MEMORRA_FINAL-SWEATHA-\app\build\generated\res\resValues\debug
+com.memorra.app-packageDebugResources-73 C:\Users\25mx128\AndroidStudioProjects\MEMORRA_FINAL-SWEATHA-\app\build\intermediates\incremental\debug\packageDebugResources\merged.dir
+com.memorra.app-packageDebugResources-74 C:\Users\25mx128\AndroidStudioProjects\MEMORRA_FINAL-SWEATHA-\app\build\intermediates\incremental\debug\packageDebugResources\stripped.dir
+com.memorra.app-debug-75 C:\Users\25mx128\AndroidStudioProjects\MEMORRA_FINAL-SWEATHA-\app\build\intermediates\merged_res\debug\mergeDebugResources
+com.memorra.app-debug-76 C:\Users\25mx128\AndroidStudioProjects\MEMORRA_FINAL-SWEATHA-\app\src\debug\res
+com.memorra.app-main-77 C:\Users\25mx128\AndroidStudioProjects\MEMORRA_FINAL-SWEATHA-\app\src\main\res

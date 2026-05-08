@@ -6,8 +6,10 @@ import com.memorra.ui.screens.capsule.CapsuleViewModel_HiltModules;
 import com.memorra.ui.screens.detail.DetailViewModel_HiltModules;
 import com.memorra.ui.screens.home.HomeViewModel_HiltModules;
 import com.memorra.ui.screens.map.MapViewModel_HiltModules;
+import com.memorra.ui.screens.profile.ProfileViewModel_HiltModules;
 import com.memorra.ui.screens.record.RecordViewModel_HiltModules;
 import com.memorra.ui.screens.timeline.TimelineViewModel_HiltModules;
+import com.memorra.worker.CapsuleReminderWorker_HiltModule;
 import com.memorra.worker.CapsuleUnlockWorker_HiltModule;
 import dagger.Binds;
 import dagger.Component;
@@ -135,6 +137,7 @@ public final class MeorraApp_HiltComponents {
       modules = {
           AppModule.class,
           ApplicationContextModule.class,
+          CapsuleReminderWorker_HiltModule.class,
           CapsuleUnlockWorker_HiltModule.class,
           HiltWrapper_FragmentGetContextFix_FragmentGetContextFixModule.class,
           HiltWrapper_WorkerFactoryModule.class,
@@ -170,6 +173,7 @@ public final class MeorraApp_HiltComponents {
           MapViewModel_HiltModules.KeyModule.class,
           ActivityCBuilderModule.class,
           ViewModelCBuilderModule.class,
+          ProfileViewModel_HiltModules.KeyModule.class,
           RecordViewModel_HiltModules.KeyModule.class,
           TimelineViewModel_HiltModules.KeyModule.class
       }
@@ -212,6 +216,7 @@ public final class MeorraApp_HiltComponents {
           HiltWrapper_HiltViewModelFactory_ViewModelModule.class,
           HomeViewModel_HiltModules.BindsModule.class,
           MapViewModel_HiltModules.BindsModule.class,
+          ProfileViewModel_HiltModules.BindsModule.class,
           RecordViewModel_HiltModules.BindsModule.class,
           TimelineViewModel_HiltModules.BindsModule.class
       }

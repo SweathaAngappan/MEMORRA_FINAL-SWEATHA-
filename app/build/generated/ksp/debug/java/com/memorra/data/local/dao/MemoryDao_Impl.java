@@ -47,7 +47,7 @@ public final class MemoryDao_Impl implements MemoryDao {
       @Override
       @NonNull
       protected String createQuery() {
-        return "INSERT OR REPLACE INTO `memories` (`id`,`title`,`notes`,`audioPath`,`latitude`,`longitude`,`createdAt`,`duration`,`isProtected`,`photoPaths`) VALUES (nullif(?, 0),?,?,?,?,?,?,?,?,?)";
+        return "INSERT OR REPLACE INTO `memories` (`id`,`title`,`notes`,`audioPath`,`latitude`,`longitude`,`createdAt`,`duration`,`isProtected`,`photoPaths`,`mood`,`insights`) VALUES (nullif(?, 0),?,?,?,?,?,?,?,?,?,?,?)";
       }
 
       @Override
@@ -72,6 +72,8 @@ public final class MemoryDao_Impl implements MemoryDao {
         final int _tmp = entity.isProtected() ? 1 : 0;
         statement.bindLong(9, _tmp);
         statement.bindString(10, entity.getPhotoPaths());
+        statement.bindString(11, entity.getMood());
+        statement.bindString(12, entity.getInsights());
       }
     };
     this.__deletionAdapterOfMemory = new EntityDeletionOrUpdateAdapter<Memory>(__db) {
@@ -91,7 +93,7 @@ public final class MemoryDao_Impl implements MemoryDao {
       @Override
       @NonNull
       protected String createQuery() {
-        return "UPDATE OR ABORT `memories` SET `id` = ?,`title` = ?,`notes` = ?,`audioPath` = ?,`latitude` = ?,`longitude` = ?,`createdAt` = ?,`duration` = ?,`isProtected` = ?,`photoPaths` = ? WHERE `id` = ?";
+        return "UPDATE OR ABORT `memories` SET `id` = ?,`title` = ?,`notes` = ?,`audioPath` = ?,`latitude` = ?,`longitude` = ?,`createdAt` = ?,`duration` = ?,`isProtected` = ?,`photoPaths` = ?,`mood` = ?,`insights` = ? WHERE `id` = ?";
       }
 
       @Override
@@ -116,7 +118,9 @@ public final class MemoryDao_Impl implements MemoryDao {
         final int _tmp = entity.isProtected() ? 1 : 0;
         statement.bindLong(9, _tmp);
         statement.bindString(10, entity.getPhotoPaths());
-        statement.bindLong(11, entity.getId());
+        statement.bindString(11, entity.getMood());
+        statement.bindString(12, entity.getInsights());
+        statement.bindLong(13, entity.getId());
       }
     };
   }
@@ -195,6 +199,8 @@ public final class MemoryDao_Impl implements MemoryDao {
           final int _cursorIndexOfDuration = CursorUtil.getColumnIndexOrThrow(_cursor, "duration");
           final int _cursorIndexOfIsProtected = CursorUtil.getColumnIndexOrThrow(_cursor, "isProtected");
           final int _cursorIndexOfPhotoPaths = CursorUtil.getColumnIndexOrThrow(_cursor, "photoPaths");
+          final int _cursorIndexOfMood = CursorUtil.getColumnIndexOrThrow(_cursor, "mood");
+          final int _cursorIndexOfInsights = CursorUtil.getColumnIndexOrThrow(_cursor, "insights");
           final List<Memory> _result = new ArrayList<Memory>(_cursor.getCount());
           while (_cursor.moveToNext()) {
             final Memory _item;
@@ -228,7 +234,11 @@ public final class MemoryDao_Impl implements MemoryDao {
             _tmpIsProtected = _tmp != 0;
             final String _tmpPhotoPaths;
             _tmpPhotoPaths = _cursor.getString(_cursorIndexOfPhotoPaths);
-            _item = new Memory(_tmpId,_tmpTitle,_tmpNotes,_tmpAudioPath,_tmpLatitude,_tmpLongitude,_tmpCreatedAt,_tmpDuration,_tmpIsProtected,_tmpPhotoPaths);
+            final String _tmpMood;
+            _tmpMood = _cursor.getString(_cursorIndexOfMood);
+            final String _tmpInsights;
+            _tmpInsights = _cursor.getString(_cursorIndexOfInsights);
+            _item = new Memory(_tmpId,_tmpTitle,_tmpNotes,_tmpAudioPath,_tmpLatitude,_tmpLongitude,_tmpCreatedAt,_tmpDuration,_tmpIsProtected,_tmpPhotoPaths,_tmpMood,_tmpInsights);
             _result.add(_item);
           }
           return _result;
@@ -266,6 +276,8 @@ public final class MemoryDao_Impl implements MemoryDao {
           final int _cursorIndexOfDuration = CursorUtil.getColumnIndexOrThrow(_cursor, "duration");
           final int _cursorIndexOfIsProtected = CursorUtil.getColumnIndexOrThrow(_cursor, "isProtected");
           final int _cursorIndexOfPhotoPaths = CursorUtil.getColumnIndexOrThrow(_cursor, "photoPaths");
+          final int _cursorIndexOfMood = CursorUtil.getColumnIndexOrThrow(_cursor, "mood");
+          final int _cursorIndexOfInsights = CursorUtil.getColumnIndexOrThrow(_cursor, "insights");
           final List<Memory> _result = new ArrayList<Memory>(_cursor.getCount());
           while (_cursor.moveToNext()) {
             final Memory _item;
@@ -299,7 +311,11 @@ public final class MemoryDao_Impl implements MemoryDao {
             _tmpIsProtected = _tmp != 0;
             final String _tmpPhotoPaths;
             _tmpPhotoPaths = _cursor.getString(_cursorIndexOfPhotoPaths);
-            _item = new Memory(_tmpId,_tmpTitle,_tmpNotes,_tmpAudioPath,_tmpLatitude,_tmpLongitude,_tmpCreatedAt,_tmpDuration,_tmpIsProtected,_tmpPhotoPaths);
+            final String _tmpMood;
+            _tmpMood = _cursor.getString(_cursorIndexOfMood);
+            final String _tmpInsights;
+            _tmpInsights = _cursor.getString(_cursorIndexOfInsights);
+            _item = new Memory(_tmpId,_tmpTitle,_tmpNotes,_tmpAudioPath,_tmpLatitude,_tmpLongitude,_tmpCreatedAt,_tmpDuration,_tmpIsProtected,_tmpPhotoPaths,_tmpMood,_tmpInsights);
             _result.add(_item);
           }
           return _result;
@@ -338,6 +354,8 @@ public final class MemoryDao_Impl implements MemoryDao {
           final int _cursorIndexOfDuration = CursorUtil.getColumnIndexOrThrow(_cursor, "duration");
           final int _cursorIndexOfIsProtected = CursorUtil.getColumnIndexOrThrow(_cursor, "isProtected");
           final int _cursorIndexOfPhotoPaths = CursorUtil.getColumnIndexOrThrow(_cursor, "photoPaths");
+          final int _cursorIndexOfMood = CursorUtil.getColumnIndexOrThrow(_cursor, "mood");
+          final int _cursorIndexOfInsights = CursorUtil.getColumnIndexOrThrow(_cursor, "insights");
           final Memory _result;
           if (_cursor.moveToFirst()) {
             final long _tmpId;
@@ -370,7 +388,11 @@ public final class MemoryDao_Impl implements MemoryDao {
             _tmpIsProtected = _tmp != 0;
             final String _tmpPhotoPaths;
             _tmpPhotoPaths = _cursor.getString(_cursorIndexOfPhotoPaths);
-            _result = new Memory(_tmpId,_tmpTitle,_tmpNotes,_tmpAudioPath,_tmpLatitude,_tmpLongitude,_tmpCreatedAt,_tmpDuration,_tmpIsProtected,_tmpPhotoPaths);
+            final String _tmpMood;
+            _tmpMood = _cursor.getString(_cursorIndexOfMood);
+            final String _tmpInsights;
+            _tmpInsights = _cursor.getString(_cursorIndexOfInsights);
+            _result = new Memory(_tmpId,_tmpTitle,_tmpNotes,_tmpAudioPath,_tmpLatitude,_tmpLongitude,_tmpCreatedAt,_tmpDuration,_tmpIsProtected,_tmpPhotoPaths,_tmpMood,_tmpInsights);
           } else {
             _result = null;
           }
@@ -403,6 +425,8 @@ public final class MemoryDao_Impl implements MemoryDao {
           final int _cursorIndexOfDuration = CursorUtil.getColumnIndexOrThrow(_cursor, "duration");
           final int _cursorIndexOfIsProtected = CursorUtil.getColumnIndexOrThrow(_cursor, "isProtected");
           final int _cursorIndexOfPhotoPaths = CursorUtil.getColumnIndexOrThrow(_cursor, "photoPaths");
+          final int _cursorIndexOfMood = CursorUtil.getColumnIndexOrThrow(_cursor, "mood");
+          final int _cursorIndexOfInsights = CursorUtil.getColumnIndexOrThrow(_cursor, "insights");
           final List<Memory> _result = new ArrayList<Memory>(_cursor.getCount());
           while (_cursor.moveToNext()) {
             final Memory _item;
@@ -436,7 +460,11 @@ public final class MemoryDao_Impl implements MemoryDao {
             _tmpIsProtected = _tmp != 0;
             final String _tmpPhotoPaths;
             _tmpPhotoPaths = _cursor.getString(_cursorIndexOfPhotoPaths);
-            _item = new Memory(_tmpId,_tmpTitle,_tmpNotes,_tmpAudioPath,_tmpLatitude,_tmpLongitude,_tmpCreatedAt,_tmpDuration,_tmpIsProtected,_tmpPhotoPaths);
+            final String _tmpMood;
+            _tmpMood = _cursor.getString(_cursorIndexOfMood);
+            final String _tmpInsights;
+            _tmpInsights = _cursor.getString(_cursorIndexOfInsights);
+            _item = new Memory(_tmpId,_tmpTitle,_tmpNotes,_tmpAudioPath,_tmpLatitude,_tmpLongitude,_tmpCreatedAt,_tmpDuration,_tmpIsProtected,_tmpPhotoPaths,_tmpMood,_tmpInsights);
             _result.add(_item);
           }
           return _result;
@@ -473,6 +501,8 @@ public final class MemoryDao_Impl implements MemoryDao {
           final int _cursorIndexOfDuration = CursorUtil.getColumnIndexOrThrow(_cursor, "duration");
           final int _cursorIndexOfIsProtected = CursorUtil.getColumnIndexOrThrow(_cursor, "isProtected");
           final int _cursorIndexOfPhotoPaths = CursorUtil.getColumnIndexOrThrow(_cursor, "photoPaths");
+          final int _cursorIndexOfMood = CursorUtil.getColumnIndexOrThrow(_cursor, "mood");
+          final int _cursorIndexOfInsights = CursorUtil.getColumnIndexOrThrow(_cursor, "insights");
           final List<Memory> _result = new ArrayList<Memory>(_cursor.getCount());
           while (_cursor.moveToNext()) {
             final Memory _item;
@@ -506,7 +536,11 @@ public final class MemoryDao_Impl implements MemoryDao {
             _tmpIsProtected = _tmp != 0;
             final String _tmpPhotoPaths;
             _tmpPhotoPaths = _cursor.getString(_cursorIndexOfPhotoPaths);
-            _item = new Memory(_tmpId,_tmpTitle,_tmpNotes,_tmpAudioPath,_tmpLatitude,_tmpLongitude,_tmpCreatedAt,_tmpDuration,_tmpIsProtected,_tmpPhotoPaths);
+            final String _tmpMood;
+            _tmpMood = _cursor.getString(_cursorIndexOfMood);
+            final String _tmpInsights;
+            _tmpInsights = _cursor.getString(_cursorIndexOfInsights);
+            _item = new Memory(_tmpId,_tmpTitle,_tmpNotes,_tmpAudioPath,_tmpLatitude,_tmpLongitude,_tmpCreatedAt,_tmpDuration,_tmpIsProtected,_tmpPhotoPaths,_tmpMood,_tmpInsights);
             _result.add(_item);
           }
           return _result;

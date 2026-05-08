@@ -120,6 +120,9 @@ fun DetailScreen(
 
                 InfoRow(Icons.Default.CalendarToday, "Recorded", sdf.format(Date(mem.createdAt)))
 
+                Spacer(Modifier.height(8.dp))
+                InfoRow(Icons.Default.Face, "Mood", mem.mood)
+
                 if (mem.latitude != null && mem.longitude != null) {
                     Spacer(Modifier.height(8.dp))
                     InfoRow(
@@ -131,6 +134,23 @@ fun DetailScreen(
                 if (mem.isProtected) {
                     Spacer(Modifier.height(8.dp))
                     InfoRow(Icons.Default.Lock, "Security", "PIN protected")
+                }
+
+                if (mem.insights.isNotBlank()) {
+                    Spacer(Modifier.height(20.dp))
+                    Text("AI Insights & Blindspots", fontWeight = FontWeight.SemiBold, fontSize = 14.sp, color = TextSecondary)
+                    Spacer(Modifier.height(8.dp))
+                    Card(
+                        modifier = Modifier.fillMaxWidth(),
+                        shape = RoundedCornerShape(12.dp),
+                        colors = CardDefaults.cardColors(containerColor = Color(0xFFFFF3E0)) // Light orange for insights
+                    ) {
+                        Row(modifier = Modifier.padding(16.dp), verticalAlignment = Alignment.Top) {
+                            Icon(Icons.Default.AutoAwesome, contentDescription = null, tint = Color(0xFFEF6C00), modifier = Modifier.size(20.dp))
+                            Spacer(Modifier.width(12.dp))
+                            Text(mem.insights, fontSize = 14.sp)
+                        }
+                    }
                 }
 
                 // Display photos if available
@@ -305,11 +325,7 @@ fun PinVerificationDialog(
                     errorMessage = "Please enter PIN"
                 } else {
                     onPinVerified(pin)
-                    if (errorMessage.isEmpty()) {
-                        // Success - dialog will close
-                    } else {
-                        errorMessage = "Incorrect PIN"
-                    }
+                    // If verification fails, the caller should handle it or we can check isAuthenticated in vm
                 }
             }) {
                 Text("Verify", color = Teal)
@@ -320,4 +336,3 @@ fun PinVerificationDialog(
         }
     )
 }
-

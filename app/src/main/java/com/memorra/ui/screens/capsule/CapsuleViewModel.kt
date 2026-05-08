@@ -7,6 +7,7 @@ import androidx.work.*
 import com.memorra.data.local.entity.Capsule
 import com.memorra.data.local.entity.Memory
 import com.memorra.data.repository.MemoryRepository
+import com.memorra.worker.CapsuleReminderWorker
 import com.memorra.worker.CapsuleUnlockWorker
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
@@ -32,7 +33,8 @@ class CapsuleViewModel @Inject constructor(
     fun createCapsule(memoryId: Long, unlockAt: Long) {
         viewModelScope.launch {
             val capsuleId = repo.insertCapsule(Capsule(memoryId = memoryId, unlockAt = unlockAt))
-            scheduleUnlockWork(capsuleId, unlockAt)
+            val memory = repo.getMemoryById(memoryId)
+            scheduleWork(capsuleId, unlockAt, memory?.title ?: "Memory")
         }
     }
 
@@ -40,20 +42,47 @@ class CapsuleViewModel @Inject constructor(
         viewModelScope.launch {
             val memoryId = repo.insertMemory(memory)
             val capsuleId = repo.insertCapsule(Capsule(memoryId = memoryId, unlockAt = unlockAt))
-            scheduleUnlockWork(capsuleId, unlockAt)
+            scheduleWork(capsuleId, unlockAt, memory.title)
         }
     }
 
-    private fun scheduleUnlockWork(capsuleId: Long, unlockAt: Long) {
-        val delay = unlockAt - System.currentTimeMillis()
-        if (delay <= 0) return
-        val data = Data.Builder().putLong("capsule_id", capsuleId).build()
-        val request = OneTimeWorkRequestBuilder<CapsuleUnlockWorker>()
-            .setInitialDelay(delay, TimeUnit.MILLISECONDS)
-            .setInputData(data)
-            .addTag("capsule_$capsuleId")
-            .build()
-        WorkManager.getInstance(context).enqueue(request)
+    private fun scheduleWork(capsuleId: Long, unlockAt: Long, title: String) {
+        val now = System.currentTimeMillis()
+        val delay = unlockAt - now
+        
+        if (delay > 0) {
+            // Schedule Unlock
+            val unlockData = Data.Builder().putLong("capsule_id", capsuleId).build()
+            val unlockRequest = OneTimeWorkRequestBuilder<CapsuleUnlockWorker>()
+                .setInitialDelay(delay, TimeUnit.MILLISECONDS)
+                .setInputData(unlockData)
+                .addTag("capsule_unlock_$capsuleId")
+                .build()
+            WorkManager.getInstance(context).enqueueUniqueWork(
+                "unlock_$capsuleId",
+                ExistingWorkPolicy.REPLACE,
+                unlockRequest
+            )
+
+            // Schedule Reminder (24 hours before)
+            val reminderDelay = delay - TimeUnit.HOURS.toMillis(24)
+            if (reminderDelay > 0) {
+                val reminderData = Data.Builder()
+                    .putLong("capsule_id", capsuleId)
+                    .putString("memory_title", title)
+                    .build()
+                val reminderRequest = OneTimeWorkRequestBuilder<CapsuleReminderWorker>()
+                    .setInitialDelay(reminderDelay, TimeUnit.MILLISECONDS)
+                    .setInputData(reminderData)
+                    .addTag("capsule_reminder_$capsuleId")
+                    .build()
+                WorkManager.getInstance(context).enqueueUniqueWork(
+                    "reminder_$capsuleId",
+                    ExistingWorkPolicy.REPLACE,
+                    reminderRequest
+                )
+            }
+        }
     }
 
     fun unlockCapsule(capsuleId: Long) {

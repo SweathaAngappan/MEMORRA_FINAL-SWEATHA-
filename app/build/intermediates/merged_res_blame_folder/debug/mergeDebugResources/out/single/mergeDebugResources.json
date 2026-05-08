@@ -28,16 +28,16 @@
         "source": "com.memorra.app-main-77:/mipmap-xhdpi/ic_launcher.webp"
     },
     {
-        "merged": "C:\\Users\\25mx128\\.gradle\\daemon\\9.0-milestone-1\\com.memorra.app-debug-75:\\xml_file_paths.xml.flat",
-        "source": "C:\\Users\\25mx128\\.gradle\\daemon\\9.0-milestone-1\\com.memorra.app-main-77:\\xml\\file_paths.xml"
-    },
-    {
         "merged": "com.memorra.app-debug-75:/mipmap-mdpi_ic_launcher.webp.flat",
         "source": "com.memorra.app-main-77:/mipmap-mdpi/ic_launcher.webp"
     },
     {
         "merged": "com.memorra.app-debug-75:/mipmap-mdpi_ic_launcher_round.webp.flat",
         "source": "com.memorra.app-main-77:/mipmap-mdpi/ic_launcher_round.webp"
+    },
+    {
+        "merged": "com.memorra.app-debug-75:/xml_file_paths.xml.flat",
+        "source": "com.memorra.app-main-77:/xml/file_paths.xml"
     },
     {
         "merged": "com.memorra.app-debug-75:/mipmap-anydpi-v26_ic_launcher_round.xml.flat",
