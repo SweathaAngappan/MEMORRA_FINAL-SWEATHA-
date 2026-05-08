@@ -17,11 +17,12 @@ class ImageStorageHelper(private val context: Context) {
 
     private val photoCacheDir: File
         get() {
-            val cacheDir = File(context.cacheDir, "photos")
-            if (!cacheDir.exists()) {
-                cacheDir.mkdirs()
+            // Use app's external files directory instead of cache - persists across app restarts
+            val filesDir = File(context.getExternalFilesDir(null), "photos")
+            if (!filesDir.exists()) {
+                filesDir.mkdirs()
             }
-            return cacheDir
+            return filesDir
         }
 
     /**
@@ -126,15 +127,11 @@ class ImageStorageHelper(private val context: Context) {
 
     /**
      * Clean up orphaned photos on app startup.
+     * Disabled - photos are now stored in persistent external files directory
      */
     fun cleanupOrphanedPhotos() = try {
-        val photoDirs = photoCacheDir.listFiles()
-        photoDirs?.forEach { file ->
-            if (file.isFile && System.currentTimeMillis() - file.lastModified() > 24 * 60 * 60 * 1000) {
-                // Delete photos older than 24 hours (might be from crashed sessions)
-                file.delete()
-            }
-        }
+        // Photos are now persistent and won't be automatically cleaned up
+        // Only delete when explicitly requested via deletePhoto or deletePhotos
     } catch (e: Exception) {
         e.printStackTrace()
     }

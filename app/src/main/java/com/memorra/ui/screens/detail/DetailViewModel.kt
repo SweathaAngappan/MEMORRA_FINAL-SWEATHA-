@@ -8,6 +8,7 @@ import com.memorra.data.local.entity.Memory
 import com.memorra.data.repository.MemoryRepository
 import com.memorra.util.AudioPlayerHelper
 import com.memorra.util.ImageStorageHelper
+import com.memorra.util.PinHelper
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -19,6 +20,7 @@ import javax.inject.Inject
 class DetailViewModel @Inject constructor(
     @ApplicationContext private val context: Context,
     private val repo: MemoryRepository,
+    private val pinHelper: PinHelper,
     savedStateHandle: SavedStateHandle
 ) : ViewModel() {
 
@@ -29,12 +31,23 @@ class DetailViewModel @Inject constructor(
     private val _memory = MutableStateFlow<Memory?>(null)
     val memory: StateFlow<Memory?> = _memory
 
+    private val _isAuthenticated = MutableStateFlow(false)
+    val isAuthenticated: StateFlow<Boolean> = _isAuthenticated
+
     val isPlaying: StateFlow<Boolean> = player.isPlaying
 
     init {
         viewModelScope.launch {
             _memory.value = repo.getMemoryById(memoryId)
         }
+    }
+
+    fun verifyPin(pin: String): Boolean {
+        val isValid = pinHelper.verifyPin(pin)
+        if (isValid) {
+            _isAuthenticated.value = true
+        }
+        return isValid
     }
 
     fun playAudio() {

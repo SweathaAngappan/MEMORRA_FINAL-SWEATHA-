@@ -4,6 +4,7 @@ import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
@@ -116,8 +117,12 @@ fun CapsuleScreen(
         CreateCapsuleDialog(
             memories = memories,
             onDismiss = { showCreateDialog = false },
-            onCreate = { memoryId, unlockAt ->
+            onCreateExisting = { memoryId, unlockAt ->
                 vm.createCapsule(memoryId, unlockAt)
+                showCreateDialog = false
+            },
+            onCreateNew = { memory, unlockAt ->
+                vm.createCapsuleWithMemory(memory, unlockAt)
                 showCreateDialog = false
             }
         )
@@ -235,15 +240,18 @@ fun CapsuleItemCard(
 fun CreateCapsuleDialog(
     memories: List<Memory>,
     onDismiss: () -> Unit,
-    onCreate: (Long, Long) -> Unit
+    onCreateExisting: (Long, Long) -> Unit,
+    onCreateNew: (Memory, Long) -> Unit
 ) {
     var creationMode by remember { mutableStateOf(CreationMode.EXISTING) } // EXISTING or NEW
     var selectedMemoryId by remember {
         mutableStateOf(memories.firstOrNull()?.id ?: 0L)
     }
-    var daysFromNow by remember { mutableStateOf("7") }
+    var unlockDate by remember { mutableStateOf(System.currentTimeMillis() + 7 * 24 * 60 * 60 * 1000) }
     var expanded by remember { mutableStateOf(false) }
+    var showDatePicker by remember { mutableStateOf(false) }
     val selectedMemory = memories.find { it.id == selectedMemoryId }
+    val datePickerState = rememberDatePickerState(initialSelectedDateMillis = unlockDate)
 
     // For new memory creation
     var newMemoryTitle by remember { mutableStateOf("") }
@@ -390,30 +398,43 @@ fun CreateCapsuleDialog(
                     }
                 }
 
-                OutlinedTextField(
-                    value = daysFromNow,
-                    onValueChange = { daysFromNow = it.filter { c -> c.isDigit() } },
-                    label = { Text("Days from now") },
-                    modifier = Modifier.fillMaxWidth(),
-                    shape = RoundedCornerShape(12.dp),
-                    singleLine = true
-                )
+                // Unlock date picker
+                Column(modifier = Modifier.fillMaxWidth()) {
+                    Text("Unlock Date", fontSize = 13.sp, color = TextSecondary)
+                    Spacer(Modifier.height(8.dp))
+                    Button(
+                        onClick = { showDatePicker = true },
+                        modifier = Modifier.fillMaxWidth(),
+                        shape = RoundedCornerShape(12.dp),
+                        colors = ButtonDefaults.outlinedButtonColors()
+                    ) {
+                        Icon(Icons.Default.DateRange, null, modifier = Modifier.size(18.dp))
+                        Spacer(Modifier.width(8.dp))
+                        Text(SimpleDateFormat("MMM dd, yyyy", Locale.getDefault()).format(Date(unlockDate)))
+                    }
+                }
             }
         },
         confirmButton = {
             TextButton(onClick = {
-                val days = daysFromNow.toLongOrNull() ?: 7L
-                val unlockAt = System.currentTimeMillis() + days * 24 * 60 * 60 * 1000L
+                val unlockAt = unlockDate
 
                 when (creationMode) {
                     CreationMode.EXISTING -> {
-                        if (selectedMemoryId != 0L) onCreate(selectedMemoryId, unlockAt)
+                        if (selectedMemoryId != 0L) onCreateExisting(selectedMemoryId, unlockAt)
                     }
                     CreationMode.NEW -> {
                         if (newMemoryTitle.isNotBlank()) {
-                            // This requires additional VM method
-                            // For now, we just call onCreate with existing memories
-                            // A new method would be needed for creating memory + capsule
+                            // Create memory with photos and capsule together
+                            val photoPathsString = imageStorage.toPhotoPathString(newMemoryPhotoPaths)
+                            val memory = Memory(
+                                title = newMemoryTitle,
+                                notes = newMemoryNotes,
+                                audioPath = "", // New memories created this way don't have audio
+                                photoPaths = photoPathsString,
+                                isProtected = false
+                            )
+                            onCreateNew(memory, unlockAt)
                         }
                     }
                 }
@@ -425,6 +446,36 @@ fun CreateCapsuleDialog(
             TextButton(onClick = onDismiss) { Text("Cancel") }
         }
     )
+
+    // Date picker dialog
+    if (showDatePicker) {
+        DatePickerDialog(
+            onDismissRequest = { showDatePicker = false },
+            confirmButton = {
+                TextButton(onClick = {
+                    datePickerState.selectedDateMillis?.let {
+                        // Set to end of day (23:59:59)
+                        val calendar = Calendar.getInstance()
+                        calendar.timeInMillis = it
+                        calendar.set(Calendar.HOUR_OF_DAY, 23)
+                        calendar.set(Calendar.MINUTE, 59)
+                        calendar.set(Calendar.SECOND, 59)
+                        unlockDate = calendar.timeInMillis
+                    }
+                    showDatePicker = false
+                }) {
+                    Text("OK")
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { showDatePicker = false }) {
+                    Text("Cancel")
+                }
+            }
+        ) {
+            DatePicker(state = datePickerState)
+        }
+    }
 }
 
 enum class CreationMode {

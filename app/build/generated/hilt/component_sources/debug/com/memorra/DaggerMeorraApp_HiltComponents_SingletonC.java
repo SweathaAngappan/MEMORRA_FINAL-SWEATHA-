@@ -34,6 +34,7 @@ import com.memorra.ui.screens.record.RecordViewModel_HiltModules;
 import com.memorra.ui.screens.timeline.TimelineViewModel;
 import com.memorra.ui.screens.timeline.TimelineViewModel_HiltModules;
 import com.memorra.util.LocationHelper;
+import com.memorra.util.PinHelper;
 import com.memorra.worker.CapsuleUnlockWorker;
 import com.memorra.worker.CapsuleUnlockWorker_AssistedFactory;
 import dagger.hilt.android.ActivityRetainedLifecycle;
@@ -415,35 +416,35 @@ public final class DaggerMeorraApp_HiltComponents_SingletonC {
 
     @IdentifierNameString
     private static final class LazyClassKeyProvider {
-      static String com_memorra_ui_screens_record_RecordViewModel = "com.memorra.ui.screens.record.RecordViewModel";
-
-      static String com_memorra_ui_screens_map_MapViewModel = "com.memorra.ui.screens.map.MapViewModel";
+      static String com_memorra_ui_screens_timeline_TimelineViewModel = "com.memorra.ui.screens.timeline.TimelineViewModel";
 
       static String com_memorra_ui_screens_capsule_CapsuleViewModel = "com.memorra.ui.screens.capsule.CapsuleViewModel";
-
-      static String com_memorra_ui_screens_timeline_TimelineViewModel = "com.memorra.ui.screens.timeline.TimelineViewModel";
 
       static String com_memorra_ui_screens_detail_DetailViewModel = "com.memorra.ui.screens.detail.DetailViewModel";
 
       static String com_memorra_ui_screens_home_HomeViewModel = "com.memorra.ui.screens.home.HomeViewModel";
 
-      @KeepFieldType
-      RecordViewModel com_memorra_ui_screens_record_RecordViewModel2;
+      static String com_memorra_ui_screens_record_RecordViewModel = "com.memorra.ui.screens.record.RecordViewModel";
 
-      @KeepFieldType
-      MapViewModel com_memorra_ui_screens_map_MapViewModel2;
-
-      @KeepFieldType
-      CapsuleViewModel com_memorra_ui_screens_capsule_CapsuleViewModel2;
+      static String com_memorra_ui_screens_map_MapViewModel = "com.memorra.ui.screens.map.MapViewModel";
 
       @KeepFieldType
       TimelineViewModel com_memorra_ui_screens_timeline_TimelineViewModel2;
+
+      @KeepFieldType
+      CapsuleViewModel com_memorra_ui_screens_capsule_CapsuleViewModel2;
 
       @KeepFieldType
       DetailViewModel com_memorra_ui_screens_detail_DetailViewModel2;
 
       @KeepFieldType
       HomeViewModel com_memorra_ui_screens_home_HomeViewModel2;
+
+      @KeepFieldType
+      RecordViewModel com_memorra_ui_screens_record_RecordViewModel2;
+
+      @KeepFieldType
+      MapViewModel com_memorra_ui_screens_map_MapViewModel2;
     }
   }
 
@@ -501,35 +502,35 @@ public final class DaggerMeorraApp_HiltComponents_SingletonC {
 
     @IdentifierNameString
     private static final class LazyClassKeyProvider {
-      static String com_memorra_ui_screens_detail_DetailViewModel = "com.memorra.ui.screens.detail.DetailViewModel";
-
-      static String com_memorra_ui_screens_capsule_CapsuleViewModel = "com.memorra.ui.screens.capsule.CapsuleViewModel";
-
-      static String com_memorra_ui_screens_record_RecordViewModel = "com.memorra.ui.screens.record.RecordViewModel";
+      static String com_memorra_ui_screens_home_HomeViewModel = "com.memorra.ui.screens.home.HomeViewModel";
 
       static String com_memorra_ui_screens_timeline_TimelineViewModel = "com.memorra.ui.screens.timeline.TimelineViewModel";
 
-      static String com_memorra_ui_screens_home_HomeViewModel = "com.memorra.ui.screens.home.HomeViewModel";
+      static String com_memorra_ui_screens_capsule_CapsuleViewModel = "com.memorra.ui.screens.capsule.CapsuleViewModel";
 
       static String com_memorra_ui_screens_map_MapViewModel = "com.memorra.ui.screens.map.MapViewModel";
 
-      @KeepFieldType
-      DetailViewModel com_memorra_ui_screens_detail_DetailViewModel2;
+      static String com_memorra_ui_screens_detail_DetailViewModel = "com.memorra.ui.screens.detail.DetailViewModel";
 
-      @KeepFieldType
-      CapsuleViewModel com_memorra_ui_screens_capsule_CapsuleViewModel2;
-
-      @KeepFieldType
-      RecordViewModel com_memorra_ui_screens_record_RecordViewModel2;
-
-      @KeepFieldType
-      TimelineViewModel com_memorra_ui_screens_timeline_TimelineViewModel2;
+      static String com_memorra_ui_screens_record_RecordViewModel = "com.memorra.ui.screens.record.RecordViewModel";
 
       @KeepFieldType
       HomeViewModel com_memorra_ui_screens_home_HomeViewModel2;
 
       @KeepFieldType
+      TimelineViewModel com_memorra_ui_screens_timeline_TimelineViewModel2;
+
+      @KeepFieldType
+      CapsuleViewModel com_memorra_ui_screens_capsule_CapsuleViewModel2;
+
+      @KeepFieldType
       MapViewModel com_memorra_ui_screens_map_MapViewModel2;
+
+      @KeepFieldType
+      DetailViewModel com_memorra_ui_screens_detail_DetailViewModel2;
+
+      @KeepFieldType
+      RecordViewModel com_memorra_ui_screens_record_RecordViewModel2;
     }
 
     private static final class SwitchingProvider<T> implements Provider<T> {
@@ -557,7 +558,7 @@ public final class DaggerMeorraApp_HiltComponents_SingletonC {
           return (T) new CapsuleViewModel(ApplicationContextModule_ProvideContextFactory.provideContext(singletonCImpl.applicationContextModule), singletonCImpl.memoryRepositoryProvider.get());
 
           case 1: // com.memorra.ui.screens.detail.DetailViewModel 
-          return (T) new DetailViewModel(ApplicationContextModule_ProvideContextFactory.provideContext(singletonCImpl.applicationContextModule), singletonCImpl.memoryRepositoryProvider.get(), viewModelCImpl.savedStateHandle);
+          return (T) new DetailViewModel(ApplicationContextModule_ProvideContextFactory.provideContext(singletonCImpl.applicationContextModule), singletonCImpl.memoryRepositoryProvider.get(), singletonCImpl.pinHelperProvider.get(), viewModelCImpl.savedStateHandle);
 
           case 2: // com.memorra.ui.screens.home.HomeViewModel 
           return (T) new HomeViewModel(singletonCImpl.memoryRepositoryProvider.get());
@@ -566,7 +567,7 @@ public final class DaggerMeorraApp_HiltComponents_SingletonC {
           return (T) new MapViewModel(singletonCImpl.memoryRepositoryProvider.get());
 
           case 4: // com.memorra.ui.screens.record.RecordViewModel 
-          return (T) new RecordViewModel(ApplicationContextModule_ProvideContextFactory.provideContext(singletonCImpl.applicationContextModule), singletonCImpl.memoryRepositoryProvider.get(), singletonCImpl.locationHelperProvider.get());
+          return (T) new RecordViewModel(ApplicationContextModule_ProvideContextFactory.provideContext(singletonCImpl.applicationContextModule), singletonCImpl.memoryRepositoryProvider.get(), singletonCImpl.locationHelperProvider.get(), singletonCImpl.pinHelperProvider.get());
 
           case 5: // com.memorra.ui.screens.timeline.TimelineViewModel 
           return (T) new TimelineViewModel(singletonCImpl.memoryRepositoryProvider.get());
@@ -657,6 +658,8 @@ public final class DaggerMeorraApp_HiltComponents_SingletonC {
 
     private Provider<CapsuleUnlockWorker_AssistedFactory> capsuleUnlockWorker_AssistedFactoryProvider;
 
+    private Provider<PinHelper> pinHelperProvider;
+
     private Provider<LocationHelper> locationHelperProvider;
 
     private SingletonCImpl(ApplicationContextModule applicationContextModuleParam) {
@@ -687,7 +690,8 @@ public final class DaggerMeorraApp_HiltComponents_SingletonC {
       this.provideDatabaseProvider = DoubleCheck.provider(new SwitchingProvider<AppDatabase>(singletonCImpl, 2));
       this.memoryRepositoryProvider = DoubleCheck.provider(new SwitchingProvider<MemoryRepository>(singletonCImpl, 1));
       this.capsuleUnlockWorker_AssistedFactoryProvider = SingleCheck.provider(new SwitchingProvider<CapsuleUnlockWorker_AssistedFactory>(singletonCImpl, 0));
-      this.locationHelperProvider = DoubleCheck.provider(new SwitchingProvider<LocationHelper>(singletonCImpl, 3));
+      this.pinHelperProvider = DoubleCheck.provider(new SwitchingProvider<PinHelper>(singletonCImpl, 3));
+      this.locationHelperProvider = DoubleCheck.provider(new SwitchingProvider<LocationHelper>(singletonCImpl, 4));
     }
 
     @Override
@@ -743,7 +747,10 @@ public final class DaggerMeorraApp_HiltComponents_SingletonC {
           case 2: // com.memorra.data.local.AppDatabase 
           return (T) AppModule_ProvideDatabaseFactory.provideDatabase(ApplicationContextModule_ProvideContextFactory.provideContext(singletonCImpl.applicationContextModule));
 
-          case 3: // com.memorra.util.LocationHelper 
+          case 3: // com.memorra.util.PinHelper 
+          return (T) new PinHelper(ApplicationContextModule_ProvideContextFactory.provideContext(singletonCImpl.applicationContextModule));
+
+          case 4: // com.memorra.util.LocationHelper 
           return (T) new LocationHelper(ApplicationContextModule_ProvideContextFactory.provideContext(singletonCImpl.applicationContextModule));
 
           default: throw new AssertionError(id);

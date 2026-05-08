@@ -8,6 +8,7 @@ import com.memorra.data.repository.MemoryRepository
 import com.memorra.util.AudioRecorderHelper
 import com.memorra.util.ImageStorageHelper
 import com.memorra.util.LocationHelper
+import com.memorra.util.PinHelper
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -19,7 +20,8 @@ import javax.inject.Inject
 class RecordViewModel @Inject constructor(
     @ApplicationContext private val context: Context,
     private val repo: MemoryRepository,
-    private val locationHelper: LocationHelper
+    private val locationHelper: LocationHelper,
+    private val pinHelper: PinHelper
 ) : ViewModel() {
 
     private val recorder = AudioRecorderHelper(context)
@@ -65,6 +67,14 @@ class RecordViewModel @Inject constructor(
         current.remove(filePath)
         imageStorage.deletePhoto(filePath)
         _selectedPhotoPaths.value = current
+    }
+
+    fun setPin(pin: String) {
+        pinHelper.setPin(pin)
+    }
+
+    fun clearPin() {
+        pinHelper.clearPin()
     }
 
     fun saveMemory(title: String, notes: String, isProtected: Boolean) {

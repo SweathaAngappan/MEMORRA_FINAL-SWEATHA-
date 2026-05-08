@@ -8,9 +8,11 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
@@ -22,6 +24,8 @@ import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
@@ -30,6 +34,7 @@ import com.memorra.ui.Teal
 import com.memorra.ui.TextSecondary
 import com.memorra.util.ImageStorageHelper
 import com.memorra.util.PhotoImage
+import com.memorra.util.PinHelper
 import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -47,6 +52,7 @@ fun RecordScreen(
     var title by remember { mutableStateOf("") }
     var notes by remember { mutableStateOf("") }
     var isProtected by remember { mutableStateOf(false) }
+    var showPinDialog by remember { mutableStateOf(false) }
 
     val scope = rememberCoroutineScope()
     val imageStorage = ImageStorageHelper(androidx.compose.ui.platform.LocalContext.current)
@@ -82,117 +88,168 @@ fun RecordScreen(
             )
         }
     ) { padding ->
-        Column(
+        LazyColumn(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(padding)
                 .padding(24.dp),
-            horizontalAlignment = Alignment.CenterHorizontally
+            horizontalAlignment = Alignment.CenterHorizontally,
+            contentPadding = PaddingValues(bottom = 16.dp)
         ) {
-            Spacer(Modifier.height(24.dp))
+            item { Spacer(Modifier.height(24.dp)) }
 
-            Text(
-                formatDuration(duration),
-                fontSize = 48.sp,
-                fontWeight = FontWeight.Bold,
-                color = if (isRecording) Teal else MaterialTheme.colorScheme.onBackground
-            )
+            item {
+                Text(
+                    formatDuration(duration),
+                    fontSize = 48.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = if (isRecording) Teal else MaterialTheme.colorScheme.onBackground
+                )
+            }
 
-            Spacer(Modifier.height(32.dp))
+            item { Spacer(Modifier.height(32.dp)) }
 
-            Box(
-                modifier = Modifier
-                    .size(96.dp)
-                    .scale(scale)
-                    .clip(CircleShape)
-                    .background(if (isRecording) Coral else Teal),
-                contentAlignment = Alignment.Center
-            ) {
-                IconButton(
-                    onClick = { if (isRecording) vm.stopRecording() else vm.startRecording() },
-                    modifier = Modifier.fillMaxSize()
+            item {
+                Box(
+                    modifier = Modifier
+                        .size(96.dp)
+                        .scale(scale)
+                        .clip(CircleShape)
+                        .background(if (isRecording) Coral else Teal),
+                    contentAlignment = Alignment.Center
                 ) {
-                    Icon(
-                        if (isRecording) Icons.Default.Stop else Icons.Default.Mic,
-                        contentDescription = if (isRecording) "Stop" else "Record",
-                        tint = Color.White,
-                        modifier = Modifier.size(40.dp)
+                    IconButton(
+                        onClick = { if (isRecording) vm.stopRecording() else vm.startRecording() },
+                        modifier = Modifier.fillMaxSize()
+                    ) {
+                        Icon(
+                            if (isRecording) Icons.Default.Stop else Icons.Default.Mic,
+                            contentDescription = if (isRecording) "Stop" else "Record",
+                            tint = Color.White,
+                            modifier = Modifier.size(40.dp)
+                        )
+                    }
+                }
+            }
+
+            item {
+                Text(
+                    if (isRecording) "Tap to stop" else "Tap to record",
+                    color = TextSecondary,
+                    modifier = Modifier.padding(top = 8.dp)
+                )
+            }
+
+            if (location != null) {
+                item {
+                    Row(
+                        modifier = Modifier.padding(vertical = 8.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Icon(Icons.Default.LocationOn, null, tint = Teal, modifier = Modifier.size(16.dp))
+                        Text("Location captured", color = Teal, fontSize = 12.sp)
+                    }
+                }
+            }
+
+            item { Spacer(Modifier.height(24.dp)) }
+
+            item {
+                // Photo selector
+                Box(modifier = Modifier.fillMaxWidth()) {
+                    PhotoSelector(
+                        selectedPhotoPaths = selectedPhotoPaths,
+                        onAddPhotos = { photoPickerLauncher.launch("image/*") },
+                        onRemovePhoto = { vm.removePhoto(it) }
                     )
                 }
             }
 
-            Text(
-                if (isRecording) "Tap to stop" else "Tap to record",
-                color = TextSecondary,
-                modifier = Modifier.padding(top = 8.dp)
-            )
+            item { Spacer(Modifier.height(12.dp)) }
 
-            if (location != null) {
+            item {
+                OutlinedTextField(
+                    value = title,
+                    onValueChange = { title = it },
+                    label = { Text("Title") },
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = RoundedCornerShape(12.dp),
+                    singleLine = true
+                )
+            }
+
+            item { Spacer(Modifier.height(12.dp)) }
+
+            item {
+                OutlinedTextField(
+                    value = notes,
+                    onValueChange = { notes = it },
+                    label = { Text("Notes (optional)") },
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(100.dp),
+                    shape = RoundedCornerShape(12.dp)
+                )
+            }
+
+            item { Spacer(Modifier.height(12.dp)) }
+
+            item {
                 Row(
-                    modifier = Modifier.padding(vertical = 8.dp),
+                    modifier = Modifier.fillMaxWidth(),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Icon(Icons.Default.LocationOn, null, tint = Teal, modifier = Modifier.size(16.dp))
-                    Text("Location captured", color = Teal, fontSize = 12.sp)
+                    Icon(Icons.Default.Lock, null, tint = TextSecondary, modifier = Modifier.size(18.dp))
+                    Spacer(Modifier.width(8.dp))
+                    Text("PIN protect this memory", modifier = Modifier.weight(1f))
+                    Switch(
+                        checked = isProtected, 
+                        onCheckedChange = { 
+                            if (it) {
+                                // Show PIN dialog when enabling protection
+                                showPinDialog = true
+                            } else {
+                                // Clear PIN when disabling protection
+                                vm.clearPin()
+                                isProtected = false
+                            }
+                        }
+                    )
                 }
             }
 
-            Spacer(Modifier.height(24.dp))
+            item { Spacer(Modifier.height(24.dp)) }
 
-            // Photo selector
-            PhotoSelector(
-                selectedPhotoPaths = selectedPhotoPaths,
-                onAddPhotos = { photoPickerLauncher.launch("image/*") },
-                onRemovePhoto = { vm.removePhoto(it) }
-            )
-
-            Spacer(Modifier.height(12.dp))
-
-            OutlinedTextField(
-                value = title,
-                onValueChange = { title = it },
-                label = { Text("Title") },
-                modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(12.dp),
-                singleLine = true
-            )
-
-            Spacer(Modifier.height(12.dp))
-
-            OutlinedTextField(
-                value = notes,
-                onValueChange = { notes = it },
-                label = { Text("Notes (optional)") },
-                modifier = Modifier.fillMaxWidth().height(100.dp),
-                shape = RoundedCornerShape(12.dp)
-            )
-
-            Spacer(Modifier.height(12.dp))
-
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Icon(Icons.Default.Lock, null, tint = TextSecondary, modifier = Modifier.size(18.dp))
-                Spacer(Modifier.width(8.dp))
-                Text("PIN protect this memory", modifier = Modifier.weight(1f))
-                Switch(checked = isProtected, onCheckedChange = { isProtected = it })
-            }
-
-            Spacer(Modifier.weight(1f))
-
-            Button(
-                onClick = { vm.saveMemory(title, notes, isProtected) },
-                enabled = !isRecording && vm.recordingDuration.collectAsState().value > 0,
-                modifier = Modifier.fillMaxWidth().height(52.dp),
-                shape = RoundedCornerShape(12.dp),
-                colors = ButtonDefaults.buttonColors(containerColor = Teal)
-            ) {
-                Icon(Icons.Default.Save, null, tint = Color.White)
-                Spacer(Modifier.width(8.dp))
-                Text("Save Memory", color = Color.White, fontWeight = FontWeight.SemiBold)
+            item {
+                Button(
+                    onClick = { vm.saveMemory(title, notes, isProtected) },
+                    enabled = !isRecording && vm.recordingDuration.collectAsState().value > 0,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(52.dp),
+                    shape = RoundedCornerShape(12.dp),
+                    colors = ButtonDefaults.buttonColors(containerColor = Teal)
+                ) {
+                    Icon(Icons.Default.Save, null, tint = Color.White)
+                    Spacer(Modifier.width(8.dp))
+                    Text("Save Memory", color = Color.White, fontWeight = FontWeight.SemiBold)
+                }
             }
         }
+    }
+
+    if (showPinDialog) {
+        PinInputDialog(
+            onDismiss = { 
+                showPinDialog = false
+                isProtected = false
+            },
+            onPinSet = { pin ->
+                vm.setPin(pin)
+                isProtected = true
+                showPinDialog = false
+            }
+        )
     }
 }
 
@@ -284,3 +341,73 @@ private fun formatDuration(ms: Long): String {
     val s = ms / 1000
     return "%02d:%02d".format(s / 60, s % 60)
 }
+
+@Composable
+fun PinInputDialog(
+    onDismiss: () -> Unit,
+    onPinSet: (String) -> Unit
+) {
+    var pin by remember { mutableStateOf("") }
+    var confirmPin by remember { mutableStateOf("") }
+    var showConfirm by remember { mutableStateOf(false) }
+    var errorMessage by remember { mutableStateOf("") }
+
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(if (showConfirm) "Confirm PIN" else "Set Memory PIN") },
+        text = {
+            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                Text(
+                    if (showConfirm) "Re-enter your PIN to confirm" else "Enter a PIN to protect this memory",
+                    fontSize = 14.sp,
+                    color = TextSecondary
+                )
+                OutlinedTextField(
+                    value = if (showConfirm) confirmPin else pin,
+                    onValueChange = { 
+                        if (showConfirm) {
+                            confirmPin = it
+                            errorMessage = ""
+                        } else {
+                            pin = it
+                            errorMessage = ""
+                        }
+                    },
+                    label = { Text("PIN") },
+                    visualTransformation = PasswordVisualTransformation(),
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = RoundedCornerShape(12.dp),
+                    singleLine = true,
+                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.NumberPassword)
+                )
+                if (errorMessage.isNotEmpty()) {
+                    Text(errorMessage, color = MaterialTheme.colorScheme.error, fontSize = 12.sp)
+                }
+            }
+        },
+        confirmButton = {
+            TextButton(onClick = {
+                if (showConfirm) {
+                    if (confirmPin == pin) {
+                        onPinSet(pin)
+                    } else {
+                        errorMessage = "PINs do not match"
+                    }
+                } else {
+                    if (pin.length < 4) {
+                        errorMessage = "PIN must be at least 4 digits"
+                    } else {
+                        showConfirm = true
+                    }
+                }
+            }) {
+                Text(if (showConfirm) "Confirm" else "Next", color = Teal)
+            }
+        },
+        dismissButton = {
+            TextButton(onClick = onDismiss) { Text("Cancel") }
+        }
+    )
+}
+
+

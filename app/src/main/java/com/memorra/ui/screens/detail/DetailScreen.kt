@@ -2,6 +2,7 @@ package com.memorra.ui.screens.detail
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
@@ -16,6 +17,8 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
@@ -34,7 +37,16 @@ fun DetailScreen(
 ) {
     val memory by vm.memory.collectAsState()
     val isPlaying by vm.isPlaying.collectAsState()
+    val isAuthenticated by vm.isAuthenticated.collectAsState()
     var showDeleteDialog by remember { mutableStateOf(false) }
+    var showPinDialog by remember { mutableStateOf(false) }
+
+    // Show PIN dialog if memory is protected and not authenticated
+    LaunchedEffect(memory) {
+        if (memory?.isProtected == true && !isAuthenticated) {
+            showPinDialog = true
+        }
+    }
 
     Scaffold(
         topBar = {
@@ -49,15 +61,18 @@ fun DetailScreen(
                 colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.background)
             )
         }
-    ) { padding ->
+     ) { padding ->
         memory?.let { mem ->
-            Column(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(padding)
-                    .padding(24.dp)
-            ) {
-                val sdf = SimpleDateFormat("MMMM dd, yyyy · HH:mm", Locale.getDefault())
+            // Only show content if not protected OR authenticated
+            if (!mem.isProtected || isAuthenticated) {
+                LazyColumn(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(padding)
+                        .padding(24.dp)
+                ) {
+                    item {
+                        val sdf = SimpleDateFormat("MMMM dd, yyyy · HH:mm", Locale.getDefault())
 
                 Card(
                     modifier = Modifier.fillMaxWidth(),
@@ -158,10 +173,60 @@ fun DetailScreen(
                         Text(mem.notes, modifier = Modifier.padding(16.dp))
                     }
                 }
+
+                        Spacer(Modifier.height(24.dp))
+                    }
+                }
+            } else {
+                // Show locked content message
+                Box(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(padding),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Column(
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.Center
+                    ) {
+                        Icon(
+                            Icons.Default.Lock,
+                            contentDescription = null,
+                            modifier = Modifier.size(64.dp),
+                            tint = Teal
+                        )
+                        Spacer(Modifier.height(16.dp))
+                        Text(
+                            "This memory is protected",
+                            fontWeight = FontWeight.SemiBold,
+                            fontSize = 16.sp
+                        )
+                        Spacer(Modifier.height(8.dp))
+                        Text(
+                            "Enter PIN to access",
+                            color = TextSecondary,
+                            fontSize = 14.sp
+                        )
+                    }
+                }
             }
         } ?: Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
             CircularProgressIndicator(color = Teal)
         }
+    }
+
+    if (showPinDialog) {
+        PinVerificationDialog(
+            onDismiss = { 
+                showPinDialog = false
+                onBack()
+            },
+            onPinVerified = { pin ->
+                if (vm.verifyPin(pin)) {
+                    showPinDialog = false
+                }
+            }
+        )
     }
 
     if (showDeleteDialog) {
@@ -197,3 +262,62 @@ private fun formatDuration(ms: Long): String {
     val s = ms / 1000
     return "%02d:%02d".format(s / 60, s % 60)
 }
+
+@Composable
+fun PinVerificationDialog(
+    onDismiss: () -> Unit,
+    onPinVerified: (String) -> Unit
+) {
+    var pin by remember { mutableStateOf("") }
+    var errorMessage by remember { mutableStateOf("") }
+
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text("Enter PIN") },
+        text = {
+            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                Text(
+                    "This memory is protected. Enter your PIN to continue.",
+                    fontSize = 14.sp,
+                    color = TextSecondary
+                )
+                OutlinedTextField(
+                    value = pin,
+                    onValueChange = { 
+                        pin = it
+                        errorMessage = ""
+                    },
+                    label = { Text("PIN") },
+                    visualTransformation = PasswordVisualTransformation(),
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = RoundedCornerShape(12.dp),
+                    singleLine = true,
+                    keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(keyboardType = KeyboardType.NumberPassword)
+                )
+                if (errorMessage.isNotEmpty()) {
+                    Text(errorMessage, color = MaterialTheme.colorScheme.error, fontSize = 12.sp)
+                }
+            }
+        },
+        confirmButton = {
+            TextButton(onClick = {
+                if (pin.isBlank()) {
+                    errorMessage = "Please enter PIN"
+                } else {
+                    onPinVerified(pin)
+                    if (errorMessage.isEmpty()) {
+                        // Success - dialog will close
+                    } else {
+                        errorMessage = "Incorrect PIN"
+                    }
+                }
+            }) {
+                Text("Verify", color = Teal)
+            }
+        },
+        dismissButton = {
+            TextButton(onClick = onDismiss) { Text("Cancel") }
+        }
+    )
+}
+

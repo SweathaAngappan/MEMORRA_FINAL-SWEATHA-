@@ -3,6 +3,7 @@ package com.memorra.ui.screens.record;
 import android.content.Context;
 import com.memorra.data.repository.MemoryRepository;
 import com.memorra.util.LocationHelper;
+import com.memorra.util.PinHelper;
 import dagger.internal.DaggerGenerated;
 import dagger.internal.Factory;
 import dagger.internal.QualifierMetadata;
@@ -31,25 +32,30 @@ public final class RecordViewModel_Factory implements Factory<RecordViewModel> {
 
   private final Provider<LocationHelper> locationHelperProvider;
 
+  private final Provider<PinHelper> pinHelperProvider;
+
   public RecordViewModel_Factory(Provider<Context> contextProvider,
-      Provider<MemoryRepository> repoProvider, Provider<LocationHelper> locationHelperProvider) {
+      Provider<MemoryRepository> repoProvider, Provider<LocationHelper> locationHelperProvider,
+      Provider<PinHelper> pinHelperProvider) {
     this.contextProvider = contextProvider;
     this.repoProvider = repoProvider;
     this.locationHelperProvider = locationHelperProvider;
+    this.pinHelperProvider = pinHelperProvider;
   }
 
   @Override
   public RecordViewModel get() {
-    return newInstance(contextProvider.get(), repoProvider.get(), locationHelperProvider.get());
+    return newInstance(contextProvider.get(), repoProvider.get(), locationHelperProvider.get(), pinHelperProvider.get());
   }
 
   public static RecordViewModel_Factory create(Provider<Context> contextProvider,
-      Provider<MemoryRepository> repoProvider, Provider<LocationHelper> locationHelperProvider) {
-    return new RecordViewModel_Factory(contextProvider, repoProvider, locationHelperProvider);
+      Provider<MemoryRepository> repoProvider, Provider<LocationHelper> locationHelperProvider,
+      Provider<PinHelper> pinHelperProvider) {
+    return new RecordViewModel_Factory(contextProvider, repoProvider, locationHelperProvider, pinHelperProvider);
   }
 
   public static RecordViewModel newInstance(Context context, MemoryRepository repo,
-      LocationHelper locationHelper) {
-    return new RecordViewModel(context, repo, locationHelper);
+      LocationHelper locationHelper, PinHelper pinHelper) {
+    return new RecordViewModel(context, repo, locationHelper, pinHelper);
   }
 }
