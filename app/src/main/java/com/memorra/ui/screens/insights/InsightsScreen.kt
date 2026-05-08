@@ -105,7 +105,7 @@ fun InsightsScreen(
                 item {
                     Text(
                         "Latest AI Insights",
-                        modifier = Modifier.padding(start = 24.dp, end = 24.dp, bottom = 16.dp),
+                        modifier = Modifier.padding(start = 24.dp, end = 24.dp, top = 0.dp, bottom = 16.dp),
                         style = MaterialTheme.typography.titleLarge,
                         fontWeight = FontWeight.Bold,
                         color = Color(0xFF37474F)
